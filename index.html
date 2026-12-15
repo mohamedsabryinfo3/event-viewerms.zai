@@ -10,6 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b2a4a'/><path d='M50 18 L78 32 v22 c0 16-12 25-28 30 C34 79 22 70 22 54 V32 Z' fill='none' stroke='%2300d4ff' stroke-width='7' stroke-linejoin='round'/><circle cx='50' cy='49' r='7' fill='%2300d4ff'/></svg>">
+<script>
+/* منع وميض الثيم: طبّق الوضع المحفوظ قبل تحميل CSS */
+(function () {
+  try {
+    var t = JSON.parse(localStorage.getItem('socA-theme'));
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) { document.documentElement.dataset.theme = 'light'; }
+})();
+</script>
 </head>
 <body>
 
@@ -40,7 +50,10 @@
 
     <div class="topbar-actions">
       <button class="icon-btn search-btn" id="openSearch" title="بحث شامل (Ctrl+K)" aria-label="بحث">⌕</button>
-      <button class="icon-btn" id="themeToggle" title="تبديل المظهر" aria-label="تبديل المظهر">◐</button>
+      <button class="icon-btn theme-toggle" id="themeToggle" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل المظهر">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.2A8.5 8.5 0 1 1 9.8 3.6a7 7 0 1 0 10.6 10.6Z"/></svg>
+      </button>
       <button class="icon-btn menu-btn" id="menuBtn" title="القائمة" aria-label="القائمة">☰</button>
     </div>
   </div>
@@ -68,11 +81,11 @@
       <div class="grid-lines"></div>
       <div class="glow glow-a"></div>
       <div class="glow glow-b"></div>
-      <div class="float-chip" style="--d:0s">4624</div>
-      <div class="float-chip" style="--d:1.2s">Sysmon 1</div>
-      <div class="float-chip" style="--d:2.4s">4104</div>
-      <div class="float-chip" style="--d:0.6s">4625</div>
-      <div class="float-chip" style="--d:1.8s">1116</div>
+      <div class="float-chip" style="--d:0s; top:6%; inset-inline-start:4%;">4624</div>
+      <div class="float-chip" style="--d:1.2s; top:13%; inset-inline-end:4%;">Sysmon 1</div>
+      <div class="float-chip" style="--d:2.4s; top:5%; inset-inline-end:26%;">4104</div>
+      <div class="float-chip" style="--d:0.6s; top:6%; inset-inline-start:22%;">4625</div>
+      <div class="float-chip" style="--d:1.8s; top:4.5%; inset-inline-start:45%;">1116</div>
     </div>
     <div class="hero-content container">
       <div class="hero-badge reveal"><span class="live-dot"></span> منهج تدريبي عملي · من الصفر إلى SOC L1 ثم L2</div>

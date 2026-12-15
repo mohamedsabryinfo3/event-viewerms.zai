@@ -52,9 +52,10 @@ const themeBtn = $('#themeToggle');
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
   store.set('theme', t);
-  themeBtn.textContent = t === 'dark' ? '☀' : '◐';
+  themeBtn.title = t === 'dark' ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي';
+  themeBtn.setAttribute('aria-label', themeBtn.title);
 }
-applyTheme(store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+applyTheme(document.documentElement.dataset.theme || 'light');
 themeBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
 /* ── Router ──────────────────────────────────────────────── */

@@ -91,6 +91,19 @@ code, pre { font-family: var(--mono); direction: ltr; unicode-bidi: embed; }
 
 ::selection { background: rgba(0,212,255,.3); }
 
+/* HTML5 hidden attribute must always win (prevents overlays stuck open on load) */
+[hidden] { display: none !important; }
+
+/* Smooth theme transition */
+body, .topbar, .panel, .event-card, .track-card, .note-card, .qe-card,
+.logon-card, .lab-card, .scn-card, .quiz-card, .glos-card, .gal-card,
+.tool-card, .preset-card, .count-pill, .callout, .guide-card, .search-box,
+.wf-stage, .rm-card, .mastery-card, .doc-grid > div, .practice-grid > div,
+.example-item, .note, .sr-item, .search-input, .modal, .empty-state,
+.table-wrap, .builder-msg, .logon-where, .scn-block, .rm-practice, .rm-check {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 11px; height: 11px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
@@ -153,6 +166,13 @@ html[data-theme="dark"] .topbar { background: rgba(7,18,30,.92); }
 }
 .icon-btn:hover { background: rgba(255,255,255,.15); color: #fff; }
 .menu-btn { display: none; }
+
+/* Theme toggle: sun icon in dark mode, moon in light mode */
+.theme-toggle .ic-sun, .theme-toggle .ic-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .ic-sun { display: block; animation: themeSpin .5s ease; }
+html[data-theme="light"] .theme-toggle .ic-moon { display: block; animation: themeSpin .5s ease; }
+html:not([data-theme]) .theme-toggle .ic-moon { display: block; }
+@keyframes themeSpin { from { transform: rotate(-120deg) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .topbar-progress { height: 2.5px; background: linear-gradient(90deg, var(--cyan-400), var(--l1)); width: 0%; transition: width .1s linear; }
 
@@ -247,18 +267,15 @@ html[data-theme="dark"] .count-pill b { color: var(--cyan-400); }
 
 .float-chip {
   position: absolute; font-family: var(--mono); font-weight: 700; font-size: 13px;
-  color: rgba(255,255,255,.5); border: 1px solid rgba(0,212,255,.25); border-radius: 9px;
-  padding: 5px 13px; background: rgba(0,212,255,.06);
+  color: rgba(255,255,255,.45); border: 1px solid rgba(0,212,255,.22); border-radius: 9px;
+  padding: 5px 13px; background: rgba(0,212,255,.05);
   animation: chipFloat 7s ease-in-out infinite; animation-delay: var(--d, 0s);
+  z-index: 0; pointer-events: none;
 }
-.float-chip:nth-of-type(3) { top: 22%; inset-inline-start: 8%; }
-.float-chip:nth-of-type(4) { top: 55%; inset-inline-start: 15%; }
-.float-chip:nth-of-type(5) { top: 18%; inset-inline-end: 10%; }
-.float-chip:nth-of-type(6) { top: 48%; inset-inline-end: 18%; }
-.float-chip:nth-of-type(7) { top: 72%; inset-inline-start: 40%; }
 @keyframes chipFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
-
-.hero-content { position: relative; }
+/* على الشاشات الصغيرة تختفي الشرائح الزخرفية حتى لا تتراكب مع المحتوى */
+@media (max-width: 900px) { .float-chip { display: none; } }
+.hero-content { position: relative; z-index: 1; }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 9px;
   background: rgba(0,212,255,.12); border: 1px solid rgba(0,212,255,.3);
@@ -267,7 +284,7 @@ html[data-theme="dark"] .count-pill b { color: var(--cyan-400); }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan-400); animation: pulse 2s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0,212,255,.5); } 70% { box-shadow: 0 0 0 9px rgba(0,212,255,0); } 100% { box-shadow: 0 0 0 0 rgba(0,212,255,0); } }
 
-.hero-title { font-size: clamp(30px, 6vw, 54px); font-weight: 900; line-height: 1.35; margin: 22px 0 16px; }
+.hero-title { font-size: clamp(30px, 6vw, 54px); font-weight: 900; line-height: 1.35; margin: 22px 0 16px; text-wrap: balance; }
 .grad-text { background: linear-gradient(120deg, var(--cyan-400) 20%, #6fe3ff 60%, var(--l1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-lead { color: #b9cde2; font-size: clamp(14.5px, 1.8vw, 17px); max-width: 680px; margin-bottom: 30px; }
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 46px; }
@@ -366,6 +383,7 @@ html[data-theme="dark"] .count-pill b { color: var(--cyan-400); }
   --pct: 0; width: 96px; height: 96px; border-radius: 50%;
   background: conic-gradient(var(--cyan-500) calc(var(--pct) * 1%), var(--surface-2) 0);
   display: grid; place-items: center; box-shadow: var(--shadow-1); border: 1px solid var(--border);
+  flex-shrink: 0;
 }
 .progress-donut::before { content: ''; position: absolute; width: 74px; height: 74px; border-radius: 50%; background: var(--surface); }
 .progress-donut { position: relative; }
