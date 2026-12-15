@@ -1,0 +1,98 @@
+[
+ {
+  "id": "auth",
+  "title": "Authentication · نجاح وفشل الدخول",
+  "tag": "أساسي جدًا · SOC L1",
+  "channel": "Security",
+  "ids": "4624,4625,4634,4648,4672",
+  "why": "رؤية نشاط المصادقة والجلسات المميزة في نافذة واحدة. ابدأ بها عند فرز تنبيه دخول غير معتاد.",
+  "scope": "Windows Logs → Security",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[(EventID=4624 or EventID=4625 or EventID=4634 or EventID=4648 or EventID=4672)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Security'\n  Id = 4624,4625,4634,4648,4672\n  StartTime = (Get-Date).AddHours(-24)\n} | Select-Object TimeCreated, Id, MachineName, Message | Format-List",
+  "caution": "قد يكون حجم 4624 كبيرًا جدًا. ابدأ بوقت قصير أو جهاز/حساب محدد بعد المعاينة، ولا تعتبر 4672 دليل تصعيد بحد ذاته."
+ },
+ {
+  "id": "rdp",
+  "title": "RDP · Logon Type 10",
+  "tag": "تحقيق دخول بعيد",
+  "channel": "Security",
+  "ids": "4624 فقط + LogonType=10",
+  "why": "يعرض جلسات RemoteInteractive فقط بدل جميع أحداث الدخول. مفيد لمراجعة مصدر جلسة RDP والحساب والجهاز المستهدف.",
+  "scope": "Security · EventData filter",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[EventID=4624] and EventData[Data[@Name='LogonType']='10']]</Select>\n  </Query>\n</QueryList>",
+  "ps": "$xml = @'\n<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[EventID=4624] and EventData[Data[@Name='LogonType']='10']]</Select>\n  </Query>\n</QueryList>\n'@\nGet-WinEvent -FilterXml ([xml]$xml) -MaxEvents 300 |\n  Select-Object TimeCreated, Id, MachineName, Message | Format-List",
+  "caution": "عنوان IP قد يكون عنوان VPN أو RD Gateway أو Jump Server. راجع سجلات البوابة قبل نسبة الاتصال إلى جهاز المستخدم الأصلي."
+ },
+ {
+  "id": "accounts",
+  "title": "Account Management · إدارة الحسابات والمجموعات",
+  "tag": "أساسي · Identity",
+  "channel": "Security",
+  "ids": "4720,4722,4724,4725,4726,4728,4729,4732,4733,4740,4756,4757",
+  "why": "يركز على إنشاء الحسابات وتفعيلها وتغيير كلمات المرور والعضوية في المجموعات وقفل الحسابات.",
+  "scope": "Windows Logs → Security",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[(EventID=4720 or EventID=4722 or EventID=4724 or EventID=4725 or EventID=4726 or EventID=4728 or EventID=4729 or EventID=4732 or EventID=4733 or EventID=4740 or EventID=4756 or EventID=4757)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Security'\n  Id = 4720,4722,4724,4725,4726,4728,4729,4732,4733,4740,4756,4757\n  StartTime = (Get-Date).AddDays(-7)\n} | Select-Object TimeCreated, Id, Message | Format-List",
+  "caution": "افحص Subject Account وTarget Account واسم المجموعة؛ بعض الأحداث تحدث طبيعيًا عبر IAM أو عمليات Join/Leave معتمدة."
+ },
+ {
+  "id": "process",
+  "title": "Process Creation · تشغيل البرامج",
+  "tag": "أساسي جدًا · Execution",
+  "channel": "Security",
+  "ids": "4688",
+  "why": "View بسيطة لمتابعة إنشاء العمليات. استخدمها بعد تفعيل Audit Process Creation وInclude command line.",
+  "scope": "Windows Logs → Security",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[(EventID=4688)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Security'\n  Id = 4688\n  StartTime = (Get-Date).AddHours(-8)\n} | Select-Object TimeCreated, Message | Format-List",
+  "caution": "إذا كان CommandLine فارغًا فتحقق من إعداد Group Policy الخاص بـ Include command line in process creation events."
+ },
+ {
+  "id": "sysmon",
+  "title": "Sysmon · Process + Network + DNS",
+  "tag": "أساسي جدًا · Telemetry",
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "ids": "1,3,10,11,22",
+  "why": "يربط إنشاء العمليات بالاتصال الشبكي وDNS والوصول إلى العمليات وإنشاء الملفات.",
+  "scope": "Applications and Services Logs → Microsoft → Windows → Sysmon → Operational",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Microsoft-Windows-Sysmon/Operational\">\n    <Select>*[System[(EventID=1 or EventID=3 or EventID=10 or EventID=11 or EventID=22)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Microsoft-Windows-Sysmon/Operational'\n  Id = 1,3,10,11,22\n  StartTime = (Get-Date).AddHours(-24)\n} | Select-Object TimeCreated, Id, Message | Format-List",
+  "caution": "Sysmon Event ID 3 و7 وغيرها تعتمد على Configuration. لا تفترض أن غياب الحدث يعني عدم حدوث النشاط."
+ },
+ {
+  "id": "powershell",
+  "title": "PowerShell · Script Block & Module Logging",
+  "tag": "أساسي جدًا · Script Analysis",
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "ids": "4103,4104",
+  "why": "يراجع محتوى Script Blocks وتفاصيل تنفيذ Modules. مناسب للتحقيق بعد تنبيه PowerShell أو تشغيل أوامر إدارية.",
+  "scope": "Applications and Services Logs → Microsoft → Windows → PowerShell → Operational",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Microsoft-Windows-PowerShell/Operational\">\n    <Select>*[System[(EventID=4103 or EventID=4104)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Microsoft-Windows-PowerShell/Operational'\n  Id = 4103,4104\n  StartTime = (Get-Date).AddHours(-24)\n} | Select-Object TimeCreated, Id, Message | Format-List",
+  "caution": "يلزم تفعيل Module Logging وScript Block Logging من Group Policy. قد تقسم سجلات 4104 الطويلة إلى عدة أجزاء؛ افحص ScriptBlockId وMessageNumber."
+ },
+ {
+  "id": "persistence",
+  "title": "Persistence · Services & Scheduled Tasks",
+  "tag": "تحقيق متقدم",
+  "channel": "Multi-channel",
+  "ids": "4697,4698,4699,4700,4701,4702,7045",
+  "why": "يجمع تسجيل تدقيق تثبيت الخدمات والمهام المجدولة مع حدث Service Control Manager في قناة System.",
+  "scope": "Security + System",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[(EventID=4697 or EventID=4698 or EventID=4699 or EventID=4700 or EventID=4701 or EventID=4702)]]</Select>\n  </Query>\n  <Query Id=\"1\" Path=\"System\">\n    <Select>*[System[EventID=7045]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "$ids = 4697,4698,4699,4700,4701,4702\n$security = Get-WinEvent -FilterHashtable @{LogName='Security'; Id=$ids; StartTime=(Get-Date).AddDays(-2)}\n$system = Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045; StartTime=(Get-Date).AddDays(-2)}\n$security + $system | Sort-Object TimeCreated |\n  Select-Object TimeCreated, Id, LogName, Message | Format-List",
+  "caution": "4697 يتطلب Audit Security System Extension/مراجعة سياسة التدقيق المناسبة؛ 7045 في System. وجود خدمة/مهمة جديدة ليس خبيثًا تلقائيًا."
+ },
+ {
+  "id": "defender",
+  "title": "Microsoft Defender · Detection & Tampering",
+  "tag": "EDR / Endpoint",
+  "channel": "Microsoft-Windows-Windows Defender/Operational",
+  "ids": "1116,1117,1118,5001,5004,5007,5013",
+  "why": "يراقب اكتشاف التهديدات والإجراءات وعمليات تغيير إعدادات Defender والحماية الفورية.",
+  "scope": "Applications and Services Logs → Microsoft → Windows → Windows Defender → Operational",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Microsoft-Windows-Windows Defender/Operational\">\n    <Select>*[System[(EventID=1116 or EventID=1117 or EventID=1118 or EventID=5001 or EventID=5004 or EventID=5007 or EventID=5013)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Microsoft-Windows-Windows Defender/Operational'\n  Id = 1116,1117,1118,5001,5004,5007,5013\n  StartTime = (Get-Date).AddDays(-7)\n} | Select-Object TimeCreated, Id, Message | Format-List",
+  "caution": "اربط 1116 مع 1117/1118 لمعرفة هل اتخذ الإجراء وهل نجح. وافحص تفاصيل 5007 لمعرفة القيمة التي تغيرت."
+ }
+]

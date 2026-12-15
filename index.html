@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC Academy — أكاديمية تحليل سجلات Windows | مسار SOC L1 → L2</title>
+<meta name="description" content="أكاديمية عربية احترافية لتدريب محللي SOC على تحليل سجلات Windows وSysmon وDefender — مسار متسلسل من L1 إلى L2 يشمل موسوعة الأحداث، المختبرات، السيناريوهات، والأوامر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b2a4a'/><path d='M50 18 L78 32 v22 c0 16-12 25-28 30 C34 79 22 70 22 54 V32 Z' fill='none' stroke='%2300d4ff' stroke-width='7' stroke-linejoin='round'/><circle cx='50' cy='49' r='7' fill='%2300d4ff'/></svg>">
+</head>
+<body>
+
+<!-- ═══════════════ شريط التنقل العلوي ═══════════════ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a href="#home" class="brand" data-page="home" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="34" height="34"><path d="M50 14 L82 30 v26 c0 18-14 28-32 34 C32 84 18 74 18 56 V30 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><circle cx="50" cy="48" r="8" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text"><b>SOC Academy</b><small>Windows Event Analysis · L1 → L2</small></span>
+    </a>
+
+    <nav class="topnav" id="topnav" aria-label="التنقل الرئيسي">
+      <button class="nav-link" data-page="home">الرئيسية</button>
+      <button class="nav-link" data-page="roadmap">المسار الأكاديمي <i class="tag-l1">L1</i></button>
+      <button class="nav-link" data-page="events">موسوعة الأحداث <i class="tag-l1">L1</i></button>
+      <button class="nav-link" data-page="logontypes">أنواع الدخول <i class="tag-l1">L1</i></button>
+      <button class="nav-link" data-page="customviews">الفلاتر وViews <i class="tag-l1">L1</i></button>
+      <button class="nav-link" data-page="socworkflow">إجراءات SOC <i class="tag-l1">L1</i></button>
+      <button class="nav-link" data-page="soctoolkit">الأوامر وPlaybooks <i class="tag-l2">L2</i></button>
+      <button class="nav-link" data-page="labs">المختبرات <i class="tag-l1">L1</i></button>
+      <button class="nav-link" data-page="scenarios">السيناريوهات <i class="tag-l2">L2</i></button>
+      <button class="nav-link" data-page="gallery">المعرض المصور</button>
+      <button class="nav-link" data-page="quiz">اختبر فهمك</button>
+      <button class="nav-link" data-page="glossary">القاموس</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn search-btn" id="openSearch" title="بحث شامل (Ctrl+K)" aria-label="بحث">⌕</button>
+      <button class="icon-btn" id="themeToggle" title="تبديل المظهر" aria-label="تبديل المظهر">◐</button>
+      <button class="icon-btn menu-btn" id="menuBtn" title="القائمة" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+  <div class="topbar-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<!-- بحث شامل -->
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box" role="dialog" aria-label="بحث شامل">
+    <div class="search-input-row">
+      <span>⌕</span>
+      <input type="search" id="globalSearchInput" placeholder="ابحث عن Event ID أو مصطلح أو قسم…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="search-results" id="globalSearchResults"></div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ═══════════════ الصفحة الرئيسية ═══════════════ -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid-lines"></div>
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+      <div class="float-chip" style="--d:0s">4624</div>
+      <div class="float-chip" style="--d:1.2s">Sysmon 1</div>
+      <div class="float-chip" style="--d:2.4s">4104</div>
+      <div class="float-chip" style="--d:0.6s">4625</div>
+      <div class="float-chip" style="--d:1.8s">1116</div>
+    </div>
+    <div class="hero-content container">
+      <div class="hero-badge reveal"><span class="live-dot"></span> منهج تدريبي عملي · من الصفر إلى SOC L1 ثم L2</div>
+      <h1 class="hero-title reveal">تعلّم تحليل سجلات Windows<br><span class="grad-text">بعقلية المحقق</span></h1>
+      <p class="hero-lead reveal">مسار أكاديمي متسلسل لبناء مهارة محلل مركز عمليات أمنية — من فهم بنية السجلات، إلى قراءة الأحداث وربطها، إلى التحقيق والتوثيق والتصعيد. لا تحفظ رقم الحدث فقط؛ اربط السياق والحقول والتوقيت والأحداث المجاورة.</p>
+      <div class="hero-cta reveal">
+        <button class="btn btn-primary btn-lg" data-page="roadmap">ابدأ المسار التسلسلي <span>←</span></button>
+        <button class="btn btn-ghost-light btn-lg" data-page="events">تصفح موسوعة الأحداث</button>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="hstat"><b data-count="98">0</b><span>حدثًا موثقًا</span><small>Windows · Sysmon · Defender</small></div>
+        <div class="hstat"><b data-count="10">0</b><span>مراحل دراسية</span><small>مسار متسلسل منظم</small></div>
+        <div class="hstat"><b data-count="11">0</b><span>مختبرًا عمليًا</span><small>على VM تملكها</small></div>
+        <div class="hstat"><b id="heroProgress">0%</b><span>تقدمك الشخصي</span><small>يُحفظ على جهازك</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- منهجية التحليل -->
+    <div class="section-head reveal">
+      <span class="eyebrow">METHODOLOGY · منهجية المنهج</span>
+      <h2>من الإشارة إلى القرار — أربع خطوات يبني عليها كل شيء</h2>
+      <p>كل حدث تقرؤه في هذا المنهج يمر بنفس السلسلة الذهنية. اربطها ببعضها ولا تقفز إلى الاستنتاج قبل اكتمال الأدلة.</p>
+    </div>
+    <div class="method-flow reveal">
+      <div class="method-step"><span class="m-num">01</span><div><b>Signal</b><small>حدث مسجّل في القناة</small></div><i class="m-arrow">←</i></div>
+      <div class="method-step"><span class="m-num">02</span><div><b>Context</b><small>قراءة الحقول والسياق</small></div><i class="m-arrow">←</i></div>
+      <div class="method-step"><span class="m-num">03</span><div><b>Correlation</b><small>ربط زمني بين الأحداث</small></div><i class="m-arrow">←</i></div>
+      <div class="method-step"><span class="m-num">04</span><div><b>Decision</b><small>استنتاج موثّق قابل للمراجعة</small></div></div>
+    </div>
+
+    <!-- خريطة المسار المصغرة -->
+    <div class="section-head reveal">
+      <span class="eyebrow">LEARNING TRACK · خريطة المسار</span>
+      <h2>رحلتك إلى SOC L1 ثم L2 — مقسمة بترتيب منطبي</h2>
+      <p>كل محطة في المسار لها مستوى واضح: <b class="lvl lvl1">L1</b> نواة عمل المحلل الأول (التركيز الأساسي هنا)، و<b class="lvl lvl2">L2</b> تأسيس للمرحلة التالية بأهمية تالية.</p>
+    </div>
+    <div class="track-grid reveal" id="homeTrack"></div>
+
+    <!-- أحداث لا بد أن تعرفها -->
+    <div class="section-head reveal">
+      <span class="eyebrow">QUICK LOOKUP · بداية سريعة</span>
+      <h2>أحداث لا بد أن تعرفها من اليوم الأول</h2>
+      <p>الحدود الفاصلة بين حدث شائع وحدث يستحق تحقيقًا عميقًا هي السياق — لكن هذه الأرقام ستقابلك في كل يوم عمل.</p>
+    </div>
+    <div class="quick-events reveal" id="quickEvents"></div>
+
+    <!-- شاهد شكل السجل -->
+    <div class="section-head reveal">
+      <span class="eyebrow">VISUAL READING · قراءة مرئية</span>
+      <h2>شاهد شكل السجل قبل تحليله</h2>
+      <p>محاكيات لواجهة Event Viewer بأحداث قيم اختبارية، لتتعرف على مواضع الحقول قبل أن تفتح الجهاز الحقيقي.</p>
+    </div>
+    <div class="visual-strip reveal" id="featuredVisuals"></div>
+
+    <!-- ملاحظة منهجية -->
+    <div class="home-note reveal">
+      <div class="note-card">
+        <b>ما هذا المنهج؟</div>
+        <p>منهج تدريبي عملي لبناء مهارات التحليل والتوثيق، وليس «ضمانًا وظيفيًا» أو بديلًا عن تدريب مؤسسي أو سياسات الشركة التي ستعمل بها. طبّق كل مختبر داخل جهاز افتراضي تملكه فقط.</p>
+      </div>
+      <div class="note-card warn">
+        <b>تنبيه سلامة</b>
+        <p>لا تجرب تعطيل الحماية أو مسح السجلات أو أدوات الاختبار على أي بيئة إنتاجية أو جهاز لا تملك صلاحية كاملة عليه. الأوامر التدميرية موسومة بوضوح داخل المكتبة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ المسار الأكاديمي ═══════════════ -->
+<section class="page" id="page-roadmap">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">ACADEMIC PATH · المسار التسلسلي</span>
+        <h1>مسار <em>SOC L1 → L2</em> التأسيسي</h1>
+        <p class="lead">عشر مراحل مرتبة بترتيب منطبي: كل مرحلة تبني على ما قبلها. المراحل الموسومة <b class="lvl lvl1">L1 Core</b> هي نواة عملك اليومي كمحلل أول — ركّز فيها معظم وقتك. المراحل الموسومة <b class="lvl lvl2">L2</b> تأسيس للمرحلة التالية وتُدرس بعدها.</p>
+      </div>
+      <div class="page-head-side">
+        <div class="progress-donut" id="roadmapDonut"><b>0%</b><span>أنجزت</span></div>
+      </div>
+    </div>
+
+    <div class="roadmap-track" id="roadmapTrack"></div>
+
+    <div class="roadmap-legend reveal">
+      <span><i class="lvl lvl1">L1 Core</i> نواة عمل SOC L1 — الأولوية القصوى للمذاكرة والتطبيق</span>
+      <span><i class="lvl lvlbridge">L1 → L2</i> جسر بين المستويين — أتقن أساسياته في L1 وتوسّع فيه لاحقًا</span>
+      <span><i class="lvl lvl2">L2</i> تأسيس المستوى الثاني — يدرس بعد إتمام نواة L1</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ موسوعة الأحداث ═══════════════ -->
+<section class="page" id="page-events">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">EVENT KNOWLEDGE BASE · قاعدة المعرفة</span>
+        <h1>موسوعة <em>Event IDs</em></h1>
+        <p class="lead">مرجع بحثي منظم: لكل حدث مصدره، أهم حقوله، متى يكون طبيعيًا ومتى يستحق التحقيق، وكيف يعالج داخل SOC — مع استعلامات Splunk وKQL جاهزة.</p>
+      </div>
+      <div class="page-head-side">
+        <div class="count-pill"><b id="eventCount">—</b><span>حدثًا موثقًا</span></div>
+      </div>
+    </div>
+
+    <div class="dual-guide reveal">
+      <article class="guide-card core">
+        <div class="guide-icon">★</div>
+        <div><span class="kicker">CORE SOC EVENTS · ابدأ من هنا</span><h3>الأكثر شهرة واستخدامًا في عمل SOC</h3>
+        <p>مجموعة التركيز الأولى التي تغطي أنماط العمل اليومية: المصادقة، الحسابات، العمليات، PowerShell، Sysmon، Defender والخدمات. أتقنها قبل الانتقال للمراجع الإضافية.</p>
+        <strong><b id="coreEventCount">—</b> حدثًا ضمن مجموعة التركيز <i class="tag-l1">L1</i></strong></div>
+      </article>
+      <article class="guide-card reference">
+        <div class="guide-icon">⌕</div>
+        <div><span class="kicker">REFERENCE · راجع عند الحاجة</span><h3>أحداث إضافية للمراجعة والاستكمال</h3>
+        <p>لتوسيع المعرفة عند التحقيقات المتخصصة: File Auditing وWMI وActive Directory وNetwork Policy. ليست بلا أهمية — أهميتها تعتمد على السيناريو والبيئة.</p>
+        <strong><b id="referenceEventCount">—</b> حدثًا للمراجعة <i class="tag-l2">L2</i></strong></div>
+      </article>
+    </div>
+
+    <div class="toolbar reveal" id="eventsToolbar">
+      <label class="search-input"><span>⌕</span><input type="search" id="eventSearch" placeholder="ابحث بالرقم أو الاسم أو الحقل أو الوصف…" autocomplete="off"></label>
+      <div class="toolbar-selects">
+        <select id="sourceFilter" aria-label="المصدر"><option value="all">كل المصادر</option><option value="Security">Windows Security</option><option value="Sysmon">Sysmon</option><option value="PowerShell">PowerShell</option><option value="Defender">Microsoft Defender</option><option value="System">Windows System</option></select>
+        <select id="usageFilter" aria-label="التصنيف"><option value="all">كل التصنيفات</option><option value="core">الأكثر استخدامًا (L1)</option><option value="reference">مرجع للمراجعة (L2)</option></select>
+        <select id="priorityFilter" aria-label="الأولوية الدراسية"><option value="all">كل الأولويات</option><option value="أساسي جدًا">أساسي جدًا</option><option value="أساسي">أساسي</option><option value="مهم">مهم</option><option value="مكمل">مكمل</option></select>
+        <button class="btn btn-ghost" id="resetFilters">إعادة ضبط</button>
+      </div>
+    </div>
+    <div class="chip-row reveal" id="categoryChips"></div>
+    <div class="results-meta reveal"><span id="resultsLabel">كل الأحداث</span><span>اضغط أي بطاقة لفتح التحليل التفصيلي</span></div>
+    <div class="event-grid" id="eventGrid"></div>
+    <div class="empty-state" id="emptyState" hidden><span>⌕</span><strong>لا توجد نتائج مطابقة</strong><p>جرّب كلمة أخرى أو أزل بعض الفلاتر.</p></div>
+
+    <div class="side-callouts reveal">
+      <div class="callout"><div class="callout-icon">✦</div><span class="kicker">ANALYST TIP</span><h3>لا تحكم من رقم الحدث وحده</h3><p>خمسة أسئلة ثابتة قبل أي استنتاج: من؟ ماذا؟ أين؟ متى؟ وما الذي حدث قبله وبعده؟</p></div>
+      <div class="callout"><span class="kicker">SHARED FIELDS</span><h3>حقول مشتركة تستحق المراجعة</h3><ul><li>TimeCreated / UtcTime</li><li>Computer / Hostname</li><li>Subject / Target Account</li><li>Source IP / Destination IP</li><li>Process ID / Process GUID</li><li>Logon ID / Parent Process</li></ul></div>
+      <div class="callout"><span class="kicker">SIEM NOTE</span><h3>ملاحظة عن SIEM</h3><p>أسماء الحقول قد تختلف بعد التطبيع في Splunk أو Sentinel. تحقّق من الـ Data Connector والـ CIM/ASIM قبل نسخ الاستعلام حرفيًا.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ أنواع تسجيل الدخول ═══════════════ -->
+<section class="page" id="page-logontypes">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">LOGON TYPES · مرجع كامل</span>
+        <h1>دليل <em>أنواع تسجيل الدخول</em></h1>
+        <p class="lead">12 نوع دخول موثقًا. أخطرها في التحقيق اليومي: Type 2 تفاعلي، Type 3 شبكة، Type 5 خدمة، Type 10 جلسة RDP بعيدة — ولكل نوع سياق طبيعي ومؤشرات تستحق التحقيق.</p>
+      </div>
+      <div class="page-head-side"><div class="count-pill"><b>12</b><span>نوع دخول</span></div></div>
+    </div>
+    <div class="logon-grid" id="logonGrid"></div>
+
+    <div class="panel reveal">
+      <span class="eyebrow">EVENT 4624 FIELD GUIDE</span>
+      <h2>كيف تقرأ حقول الحدث 4624؟</h2>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>الحقل</th><th>التفسير</th><th>استخدامه في التحقيق</th></tr></thead><tbody>        <tr><td><code>Subject</code></td><td>من بدأ عملية الدخول (غالبًا الهدف نفسه أو SYSTEM)</td><td>تحقق من هوية الفاعل عند الأحداث المبرمجة</td></tr>
+        <tr><td><code>New Logon / Target</code></td><td>الحساب الذي نُشأت له الجلسة</td><td>هل الحساب متوقع على هذا الجهاز؟</td></tr>
+        <tr><td><code>LogonType</code></td><td>طريقة الدخول (2 محلي، 3 شبكة، 10 RDP…)</td><td>الفيصل الأول في تفسير نية الدخول</td></tr>
+        <tr><td><code>IpAddress / IpPort</code></td><td>مصدر الاتصال وشحنته</td><td>قارنه مع VPN والـ Baseline المعروف</td></tr>
+        <tr><td><code>WorkstationName</code></td><td>اسم جهاز المصدر عند توفره</td><td>تحقق من هوية الجهاز وليس الاسم فقط</td></tr>
+        <tr><td><code>AuthenticationPackageName</code></td><td>Kerberos أو NTLM أو Negotiate</td><td>NTLM في بيئة Kerberos يستحق سؤالًا</td></tr>
+        <tr><td><code>ElevatedToken</code></td><td>هل الجلسة بصلاحيات مرتفعة</td><td>اربطه بـ 4672 وسلوك الجلسة</td></tr>
+        <tr><td><code>TargetLogonId</code></td><td>معرف الجلسة الفريد</td><td>اربط به كل أحداث الجلسة اللاحقة</td></tr>
+      </tbody></table></div>
+      <div class="note warn"><b>تنبيه بخصوص القيمة 6:</b><p>جدول Microsoft لحقل LogonType في 4624 يعرض القيم 0 و2 و3 و4 و5 و7–13. القيمة 6 ليست نوع 4624 قياسيًا؛ تظهر تسميات Proxy في سياقات أخرى مثل تعداد Win32_LogonSession — لا تخلط بين القواميس المختلفة.</p></div>
+      <div class="related-events"><b>أحداث مرتبطة:</b> <code>4768/4769</code> طلبات Kerberos · <code>4776</code> تحقق NTLM · <code>4672</code> امتيازات خاصة · <code>4634/4647</code> إنهاء الجلسة</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ الفلاتر وCustom Views ═══════════════ -->
+<section class="page" id="page-customviews">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">FILTER ENGINEERING · هندسة الفلاتر</span>
+        <h1>الفلاتر و<em>Custom Views</em></h1>
+        <p class="lead">الفرق الجوهري: <b>Filter Current Log</b> مؤقت داخل قناة واحدة، بينما <b>Custom View</b> محفوظ وقابل لإعادة الاستخدام وقد يجمع أكثر من Log — حوّل أسئلتك اليومية إلى Views محفوظة.</p>
+      </div>
+    </div>
+
+    <div class="steps-wizard reveal" id="cvSteps">
+      <div class="section-head"><span class="eyebrow">STEP-BY-STEP · خطوة بخطوة</span><h2>إنشاء Custom View من Event Viewer</h2><p>اتبع الخطوات بالترتيب على Windows 11 أو Windows Server.</p></div>
+      <ol class="wizard-list">
+        <li><span>1</span><div><b>افتح Event Viewer</b><p>شغّل <code>eventvwr.msc</code> بصلاحيات مناسبة.</p></div></li>
+        <li><span>2</span><div><b>Create Custom View</b><p>من اللوحة اليمنى أو زر Actions.</p></div></li>
+        <li><span>3</span><div><b>حدد النطاق الزمني والمستوى</b><p>Logged: Any time أو نطاق محدد، وLevel حسب الحاجة.</p></div></li>
+        <li><span>4</span><div><b>اختر By log أو By source</b><p>By log يسمح بقنوات متعددة مثل Security وSysmon معًا.</p></div></li>
+        <li><span>5</span><div><b>أدخل Event IDs</b><p>مثال: <code>4624,4625,4672,-4634</code> — الرقم السالب يستبعد.</p></div></li>
+        <li><span>6</span><div><b>قيّد User / Computer</b><p>اختياري — لتضييق النطاق حول هدف محدد.</p></div></li>
+        <li><span>7</span><div><b>راجع تبويب XML</b><p>تحقق من بنية الاستعلام قبل الحفظ.</p></div></li>
+        <li><span>8</span><div><b>احفظ باسم وصفي</b><p>اسم يوضح النطاق والغرض. يمكن تصدير الـ View كـ XML ومشاركته مع الفريق.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="section-head reveal"><span class="eyebrow">SOC DAILY VIEWS · قوالب جاهزة</span><h2>قوالب Custom View للمهام الشائعة</h2><p>اختر قالبًا لعرض XML والأمر المقابل في PowerShell. عدّل الوقت والقناة والحساب وفق بيئتك.</p></div>
+    <div class="preset-grid reveal" id="cvPresets"></div>
+
+    <div class="panel builder reveal">
+      <span class="eyebrow">CUSTOM VIEW BUILDER · أداة توليد</span>
+      <h2>ابنِ View من اختياراتك</h2>
+      <p class="muted">اختر القناة ومعرّفات الأحداث — سيُنشأ XML يمكنك نسخه إلى تبويب XML في Event Viewer. أداة تعليمية: راجع الاستعلام الناتج واختبره على جهاز المختبر.</p>
+      <div class="builder-controls">
+        <label>القناة / Log<select id="cvBuilderLog"><option>Security</option><option>System</option><option>Microsoft-Windows-Sysmon/Operational</option><option>Microsoft-Windows-PowerShell/Operational</option><option>Microsoft-Windows-Windows Defender/Operational</option></select></label>
+        <label>Event IDs<input type="text" id="cvBuilderIds" value="4624,4625,4672" placeholder="4624,4625,4672"></label>
+        <button class="btn btn-primary" id="cvBuilderRun">توليد الاستعلام</button>
+      </div>
+      <div class="code-block"><div class="code-head"><b>Generated XML</b><button class="btn btn-ghost" data-copy="cvBuilderXml">نسخ</button></div><pre><code id="cvBuilderXml"></code></pre></div>
+      <div class="code-block"><div class="code-head"><b>PowerShell · Get-WinEvent</b><button class="btn btn-ghost" data-copy="cvBuilderPs">نسخ</button></div><pre><code id="cvBuilderPs"></code></pre></div>
+      <div class="builder-msg" id="cvBuilderMessage">أدخل أرقام أحداث مفصولة بفواصل ثم اضغط توليد.</div>
+    </div>
+
+    <div class="panel reveal">
+      <span class="eyebrow">ADVANCED · فلترة متقدمة</span>
+      <h2>فلترة Logon Type داخل الحدث 4624 عبر XPath</h2>
+      <p>الفلتر الرسومي يختار Event ID فقط، لكنه لا يقدم خانة مستقلة لكل حقل EventData. لتحديد جلسات RDP مثلًا:</p>
+      <div class="code-block"><div class="code-head"><b>XPath · EventData filter</b><button class="btn btn-ghost" data-copy="logonTypeXml">نسخ</button></div><pre><code id="logonTypeXml"></code></pre></div>
+      <div class="dual-note">
+        <div class="note good"><b>ماذا يعني؟</b><p>يطلب 4624 فقط عندما تكون قيمة حقل LogonType هي 10 (RemoteInteractive). ستظل بحاجة لفحص الحساب والمصدر وسياق VPN/RD Gateway.</p></div>
+        <div class="note warn"><b>حدود هذا الفلتر</b><p>لا يثبت أن الجلسة ضارة. أسماء EventData قد تختلف بين الأحداث — استخدم View XML لقراءة أسماء الحقول الفعلية من سجل جهازك.</p></div>
+      </div>
+    </div>
+
+    <div class="panel reveal">
+      <span class="eyebrow">ANALYST PLAYBOOK · منهج الفلترة</span>
+      <h2>أفضل طريقة لاستخدام الفلاتر في Triage</h2>
+      <div class="practice-grid">
+        <div><b>01 · ابدأ واسعًا</b><p>حدد قناة ووقتًا مناسبًا وشاهد حجم الأحداث قبل إضافة شروط كثيرة.</p></div>
+        <div><b>02 · ضيّق تدريجيًا</b><p>أضف Event IDs ثم User/Computer ثم EventData أو IP عند الحاجة.</p></div>
+        <div><b>03 · احفظ المتكرر فقط</b><p>حوّل أسئلة SOC اليومية إلى Custom Views، ولا تحفظ كل بحث مؤقت.</p></div>
+        <div><b>04 · راجع النتيجة</b><p>تأكد ألا يستبعد الفلتر أحداث نجاح أو فشل مهمة بسبب Level أو قناة خاطئة.</p></div>
+        <div><b>05 · وثّق السياق</b><p>اسم الـ View يجب أن يوضح النطاق والغرض والمالك أو البيئة.</p></div>
+        <div><b>06 · صعّد لـ SIEM</b><p>استخدم Splunk/Sentinel للربط متعدد الأجهزة والتنبيهات والاحتفاظ والـ Correlation.</p></div>
+      </div>
+    </div>
+
+    <div class="panel refs reveal">
+      <span class="eyebrow">OFFICIAL DOCS · توثيق رسمي</span>
+      <h3>مراجع Microsoft</h3>
+      <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent" target="_blank" rel="noopener">Get-WinEvent · FilterXml / FilterXPath ↗</a>
+      <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/" target="_blank" rel="noopener">Windows Security Auditing ↗</a>
+      <p class="muted small">توضح Microsoft أن Custom View وFilter Current Log يمكن استخدامهما لتوليد XML صالح، ثم استخدامه مع معامل FilterXml في Get-WinEvent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ إجراءات SOC ═══════════════ -->
+<section class="page" id="page-socworkflow">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">SOC STANDARD OPERATING PROCEDURE</span>
+        <h1>إجراءات محلل <em>SOC</em> خطوة بخطوة</h1>
+        <p class="lead">من لحظة وصول التنبيه إلى التوثيق والإغلاق: 8 مراحل تشغيلية، أسئلة تحقق، أدلة مطلوبة لكل مرحلة، ومعايير التصعيد. <i class="tag-l1">L1</i> المراحل 1–6 هي عملك اليومي، والمرحلتان 7–8 تمهدان <i class="tag-l2">L2</i>.</p>
+      </div>
+      <div class="page-head-side">
+        <div class="goal-card"><span>منهج العمل</span><strong>Validate → Scope → Correlate</strong><small>ثم Assess · Respond · Document</small></div>
+      </div>
+    </div>
+
+    <div class="roadmap-intro reveal"><strong>كيف تستخدم هذا الدليل؟</strong><p>تعامل مع كل مرحلة كقائمة تحقق. لا تنتقل من التحليل إلى الاحتواء قبل فهم أثر الإجراء والتأكد من الصلاحية. SOC L1 يجمع الأدلة وينفذ الإجراءات المعتمدة؛ قرارات الاحتواء عالية الأثر تُرفع للمالك أو L2/IR حسب سياسة المؤسسة.</p></div>
+
+    <div class="workflow-line reveal"><span class="live-dot"></span> 8 مراحل تشغيلية · اضغط أي مرحلة لفتح قائمة العمل</div>
+    <div class="workflow-stages" id="workflowStages"></div>
+
+    <div class="panel reveal">
+      <span class="eyebrow">PRIORITY & ESCALATION</span>
+      <h2>تقدير الشدة والتصعيد</h2>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>المستوى</th><th>مؤشرات عامة</th><th>تصرف SOC</th></tr></thead><tbody id="severityTable"></tbody></table></div>
+      <p class="muted small">المستويات إرشادية؛ استخدم تصنيف مؤسستك وSLA وBusiness Impact الفعلي.</p>
+    </div>
+
+    <div class="section-head reveal"><span class="eyebrow">ROLE CLARITY · وضوح الأدوار</span><h2>ما المتوقع من كل مستوى؟</h2></div>
+    <div class="role-grid reveal">
+      <article class="role-card l1"><span>L1</span><h3>الفرز الأولي والتحقق</h3><ul><li>مراجعة التنبيه والبيانات الخام.</li><li>تحديد الحساب والجهاز والمصدر.</li><li>تنفيذ الاستعلامات والإجراءات المنصوص عليها في Runbook.</li><li>توثيق النتائج والتصعيد في الوقت المحدد.</li></ul></article>
+      <article class="role-card l2"><span>L2</span><h3>تحقيق أعمق وتحديد النطاق</h3><ul><li>ربط مصادر متعددة وبناء Timeline.</li><li>تحليل EDR والهوية والشبكة وPersistence.</li><li>تحديد الأثر والتنسيق مع IT/Identity/IR.</li><li>تحسين Detection Rules وتقليل الضوضاء.</li></ul></article>
+      <article class="role-card l3"><span>IR / L3</span><h3>الاستجابة والتحليل المتقدم</h3><ul><li>التحليل الجنائي وتحديد Root Cause.</li><li>خطة احتواء واستئصال وتعافٍ.</li><li>Threat Hunting وDetection Engineering المتقدم.</li><li>الدروس المستفادة والتحسين المؤسسي.</li></ul></article>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-head-row"><div><span class="eyebrow">CASE HANDOVER TEMPLATE</span><h3>نموذج تسليم الحالة إلى L2 / IR</h3></div><button class="btn btn-ghost" id="copyHandover">نسخ النموذج</button></div>
+      <div class="code-block"><pre><code id="handoverTemplate">Incident / Alert ID:
+Severity &amp; SLA:
+Detection rule and reason:
+Time window (UTC + local):
+Affected host(s) and role(s):
+Account(s) / SID(s):
+Source IP / destination / VPN context:
+Observed Event IDs and raw evidence:
+Timeline (time → event → host → user):
+What is confirmed:
+What is not confirmed / limitations:
+Actions taken (who approved / result):
+Scope and business impact:
+IOCs / hashes / domains:
+Next action requested from L2 / IR:
+Analyst / handover time:</code></pre></div>
+    </div>
+
+    <div class="panel refs reveal">
+      <span class="eyebrow">OFFICIAL REFERENCES</span>
+      <h3>مراجع رسمية للمنهج</h3>
+      <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings" target="_blank" rel="noopener">Advanced Audit Policy ↗</a>
+      <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon" target="_blank" rel="noopener">Sysmon Events ↗</a>
+      <a href="https://learn.microsoft.com/en-us/powershell/scripting/security/windows-defender/powershell-module-logging" target="_blank" rel="noopener">PowerShell Logging ↗</a>
+      <a href="https://learn.microsoft.com/en-us/azure/sentinel/windows-security-event" target="_blank" rel="noopener">Sentinel Windows Events ↗</a>
+      <a href="https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/troubleshoot-microsoft-defender-antivirus" target="_blank" rel="noopener">Defender Antivirus Events ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ الأوامر وPlaybooks ═══════════════ -->
+<section class="page" id="page-soctoolkit">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">SOC OPERATOR TOOLKIT</span>
+        <h1>الأوامر و<em>Playbooks</em></h1>
+        <p class="lead">لا تحفظ كل أمر — اعرف ماذا يوجد وأين تجده. ثلاثة مستويات إتقان: <b>احفظ</b> المفهوم والصيغة الأساسية، <b>افهم وطبّق</b> المعاملات والحقول، و<b>ارجع للمرجع</b> عند الاستعلامات المتقدمة. <i class="tag-l1">L1</i> لمستوى «احفظ» و«افهم»، <i class="tag-l2">L2</i> للمستوى المرجعي.</p>
+      </div>
+    </div>
+
+    <div class="mastery-grid reveal">
+      <div class="mastery-card m1"><span>١</span><h3>احفظ الأساسيات</h3><p>Event IDs الشائعة · Logon Types (2,3,5,7,8,9,10,11) · هيكل <code>Get-WinEvent -FilterHashtable</code> · منطق البحث في SIEM.</p></div>
+      <div class="mastery-card m2"><span>٢</span><h3>افهم وطبّق</h3><p>المعاملات والحقول والسياق — متى يعطيك الأمر نتيجة كاذبة، ومتى تحتاج XML أو FilterXPath.</p></div>
+      <div class="mastery-card m3"><span>٣</span><h3>مرجع متقدم</h3><p>استعلامات طويلة وإعدادات نادرة — ارجع إليها وقت الحاجة ولا تحفظها.</p></div>
+    </div>
+
+    <div class="panel reveal">
+      <span class="eyebrow">OPERATIONAL DOCUMENTATION</span>
+      <h2>Playbook أم Runbook أم Saved Query؟</h2>
+      <div class="doc-grid">
+        <div><b>Playbook</b><span>خطة استجابة لسيناريو</span><p>يحدد «ماذا نفعل» عند نوع تنبيه معين: مسار التحقق، معايير التصعيد، وقنوات الإبلاغ.</p></div>
+        <div><b>Runbook</b><span>إجراء تنفيذي تفصيلي</span><p>خطوات عملية مرقمة لتنفيذ مهمة محددة — ما تفتحه بالضبط وماذا تنسخ وأين توثق.</p></div>
+        <div><b>Saved Query</b><span>استعلام محفوظ معتمد</span><p>بحث مُختبر في SIEM يحمل اسمًا وصفيًا — استخدمه بدل إعادة كتابة الاستعلام كل مرة.</p></div>
+        <div><b>SOAR Playbook</b><span>سير عمل آلي</span><p>أتمتة إجراءات متكررة (إثراء، عزل، إبلاغ) — لا تنفذها يدويًا إن كانت مؤتمتة ومعتمدة.</p></div>
+        <div><b>Knowledge Base</b><span>قاعدة معرفة</span><p>مقالات تحليلية وتفسيرات مكتوبة من تحقيقات سابقة — اكتب فيها لتختصر على الفريق.</p></div>
+        <div><b>Script Repository</b><span>مستودع سكريبتات</span><p>سكريبتات مراجعة ومعتمدة — لا تشغّل سكريبتًا من مصدر مجهول على أجهزة الإنتاج.</p></div>
+      </div>
+    </div>
+
+    <div class="panel case-panel reveal">
+      <span class="eyebrow">REAL-WORLD EXAMPLE · مثال عملي</span>
+      <h2>وصل تنبيه 4625 إلى SOC — ماذا يحدث فعلًا؟</h2>
+      <div class="case-flow">
+        <div class="case-step"><span>SIEM</span><p>تنبيه «Multiple Failed Logons» — 35 محاولة فاشلة على <code>Administrator</code> من <code>SERVER01</code>، المصدر IP داخلي <code>10.10.100.50</code>.</p></div>
+        <div class="case-step"><span>Playbook</span><p>افتح Playbook «Brute Force / Password Spray» وحدد مسار التحقق ومعايير التصعيد.</p></div>
+        <div class="case-step"><span>Saved Query</span><p>نفّذ الاستعلام المعتمد لتجميع 4625 حسب الحساب والمصدر والوقت، ثم ابحث عن 4624 ناجح لاحق.</p></div>
+        <div class="case-step"><span>Endpoint</span><p>تحقق من العمليات والاتصالات على SERVER01 ومصدر IP عبر EDR وجرد الأصول.</p></div>
+        <div class="case-step"><span>Analyze</span><p>قارن المعدل والتوقيت ونوع المصادقة مع الـ Baseline — هل هو أداة مراقبة تسببت بالضوضاء أم محاولة حقيقية؟</p></div>
+        <div class="case-step decision"><span>Decide</span><p>وثّق النتيجة والأدلة، ثم أغلق أو صعّد وفق معايير الشدة وSLA.</p></div>
+      </div>
+      <div class="note warn"><b>تنبيه صلاحيات:</b><p>أوامر مثل <code>wevtutil sl</code> (تغيير إعدادات) و<code>wevtutil cl</code> (مسح سجل) ليست خطوات Triage عادية — التعامل معها في المكتبة مقيد وموسوم بوضوح.</p></div>
+    </div>
+
+    <div class="section-head reveal"><span class="eyebrow">COMMAND LIBRARY</span><h2>مكتبة الأوامر — قابلة للبحث والنسخ</h2><p>مرتبة بمستويات الإتقان الثلاثة. أزرار النسخ تعطل تلقائيًا للأوامر التدميرية.</p></div>
+    <div class="toolbar reveal">
+      <label class="search-input"><span>⌕</span><input type="search" id="toolkitSearch" placeholder="ابحث في الأوامر…" autocomplete="off"></label>
+      <div class="toolbar-selects">
+        <button class="chip active" data-toolkit-level="all">الكل</button>
+        <button class="chip" data-toolkit-level="memorize">احفظ <i class="tag-l1">L1</i></button>
+        <button class="chip" data-toolkit-level="understand">افهم وطبّق <i class="tag-l1">L1</i></button>
+        <button class="chip" data-toolkit-level="reference">مرجعي <i class="tag-l2">L2</i></button>
+      </div>
+    </div>
+    <div class="toolkit-grid" id="toolkitGrid"></div>
+
+    <div class="panel reveal">
+      <span class="eyebrow">PRACTICE CHECKLIST</span>
+      <h2>متى أعتبر نفسي أتقنت هذه الجزئية؟</h2>
+      <div class="checklist" id="toolkitChecklist">
+        <label><input type="checkbox" data-check="tk1"><span>أكتب <code>Get-WinEvent -FilterHashtable</code> من الذاكرة دون أخطاء.</span></label>
+        <label><input type="checkbox" data-check="tk2"><span>أعرف الفرق بين <code>wevtutil qe</code> و<code>Get-WinEvent</code> ومتى أستخدم كلاً منهما.</span></label>
+        <label><input type="checkbox" data-check="tk3"><span>أفهم بنية XPath وأعدّل Event ID أو حقل EventData داخل استعلام موجود.</span></label>
+        <label><input type="checkbox" data-check="tk4"><span>أميز مستوى كل أمر: أحفظه أم أفهمه أم أرجع إليه عند الحاجة.</span></label>
+        <label><input type="checkbox" data-check="tk5"><span>أعرف ماذا يفعل <code>wevtutil epl</code> ولماذا نستخدمه لحفظ الأدلة.</span></label>
+        <label><input type="checkbox" data-check="tk6"><span>أستطيع تحويل Custom View إلى استعلام PowerShell يعيد نفس النتائج.</span></label>
+        <label><input type="checkbox" data-check="tk7"><span>أعرف الأوامر التدميرية بالاسم وأتجنبها في Triage وأصعّدها إن ظهرت في سجل التحقيق.</span></label>
+      </div>
+      <div class="check-progress"><span id="toolkitProgressText">0 / 7</span><div class="check-bar"><i id="toolkitProgressBar"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ المختبرات ═══════════════ -->
+<section class="page" id="page-labs">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">HANDS-ON LABS · تطبيق عملي</span>
+        <h1>المختبرات العملية</h1>
+        <p class="lead">11 مختبرًا متدرجًا على Windows 11 وWindows Server 2022 داخل VMware. أكملها بالترتيب — كل مختبر يبني على مهارات سابقه. تقدمك يُحفظ تلقائيًا على جهازك.</p>
+      </div>
+      <div class="page-head-side">
+        <div class="progress-donut" id="labsDonut"><b>0/11</b><span>مكتمل</span></div>
+      </div>
+    </div>
+
+    <div class="note warn reveal"><b>تنبيه سلامة:</b><p>التنفيذ على أجهزة افتراضية تملكها فقط. لا تجرب تعطيل الحماية أو مسح السجلات أو أدوات الاختبار في بيئة إنتاجية، ولا تختبر حسابات ليست ملكك. بعد كل مختبر، نظّف الحسابات والمجموعات التجريبية التي أنشأتها.</p></div>
+
+    <div class="labs-grid" id="labsGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ سيناريوهات التحقيق ═══════════════ -->
+<section class="page" id="page-scenarios">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">INCIDENT INVESTIGATION · تعلم قائم على الحالات</span>
+        <h1>سيناريوهات التحقيق</h1>
+        <p class="lead">لكل حالة: فرضية، أدلة، ربط بين أحداث، ثم قرار مبرر. تتدرج من أنماط L1 اليومية إلى أنماط التحقيق الأعمق الخاصة بـ L2.</p>
+      </div>
+    </div>
+
+    <div class="panel reveal">
+      <span class="eyebrow">INVESTIGATION WORKFLOW</span>
+      <h2>منهجية موحدة لكل تنبيه</h2>
+      <div class="method-flow compact">
+        <div class="method-step"><span class="m-num">01</span><div><b>Validate</b><small>تحقق من صحة البيانات</small></div><i class="m-arrow">←</i></div>
+        <div class="method-step"><span class="m-num">02</span><div><b>Scope</b><small>حدد النطاق والهوية</small></div><i class="m-arrow">←</i></div>
+        <div class="method-step"><span class="m-num">03</span><div><b>Correlate</b><small>اربط الأحداث زمنيًا</small></div><i class="m-arrow">←</i></div>
+        <div class="method-step"><span class="m-num">04</span><div><b>Assess</b><small>قيّم الأثر والشدة</small></div><i class="m-arrow">←</i></div>
+        <div class="method-step"><span class="m-num">05</span><div><b>Respond</b><small>نفّذ المعتمد فقط</small></div><i class="m-arrow">←</i></div>
+        <div class="method-step"><span class="m-num">06</span><div><b>Document</b><small>وثّق ما ثبت وما لم يثبت</small></div></div>
+      </div>
+    </div>
+
+    <div class="scenario-grid" id="scenarioGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ المعرض المصور ═══════════════ -->
+<section class="page" id="page-gallery">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">VISUAL LIBRARY</span>
+        <h1>معرض السجلات المصوّر</h1>
+        <p class="lead">98 محاكاة لواجهة Event Viewer بقيم اختبارية (ليست لقطات حقيقية). الوسم الأزرق = الأكثر شهرة واستخدامًا، الرمادي = للمراجعة حسب الحاجة.</p>
+      </div>
+      <div class="page-head-side"><div class="count-pill"><b>98</b><span>محاكاة مرئية</span></div></div>
+    </div>
+    <div class="toolbar reveal">
+      <label class="search-input"><span>⌕</span><input type="search" id="gallerySearch" placeholder="ابحث برقم الحدث…" autocomplete="off"></label>
+      <div class="toolbar-selects">
+        <select id="gallerySource" aria-label="مصدر المعرض"><option value="all">كل المصادر</option><option value="Security">Security</option><option value="Sysmon">Sysmon</option><option value="PowerShell">PowerShell</option><option value="Defender">Defender</option><option value="System">System</option></select>
+        <select id="galleryUsage" aria-label="تصنيف المعرض"><option value="all">الكل</option><option value="core">الأكثر استخدامًا</option><option value="reference">للمراجعة</option></select>
+      </div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="empty-state" id="galleryEmpty" hidden><span>⌕</span><strong>لا توجد محاكاة مطابقة</strong><p>جرّب رقمًا آخر أو غيّر الفلاتر.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════ اختبر فهمك ═══════════════ -->
+<section class="page" id="page-quiz">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">KNOWLEDGE CHECK · قياس الفهم</span>
+        <h1>اختبر فهمك</h1>
+        <p class="lead">أسئلة قصيرة تقيس الفهم التحليلي لا الحفظ — وليست اختبار شهادة أو امتحانًا رسميًا. أجب ثم اقرأ التفسير؛ يمكنك إعادة المحاولة في أي وقت.</p>
+      </div>
+      <div class="page-head-side">
+        <div class="progress-donut" id="quizDonut"><b>0/18</b><span>مجاب</span></div>
+      </div>
+    </div>
+    <div class="quiz-grid" id="quizGrid"></div>
+    <div class="quiz-score card-hidden" id="quizScore"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ القاموس ═══════════════ -->
+<section class="page" id="page-glossary">
+  <div class="container">
+    <div class="page-head reveal">
+      <div>
+        <span class="eyebrow">SOC & WINDOWS TERMINOLOGY</span>
+        <h1>قاموس المصطلحات</h1>
+        <p class="lead">المصطلحات اللازمة لفهم السجلات وكتابة تقارير التحقيق — بالإنجليزية مع الشرح العربي.</p>
+      </div>
+      <div class="page-head-side"><div class="count-pill"><b>25</b><span>مصطلحًا</span></div></div>
+    </div>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════ التذييل ═══════════════ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small"><svg viewBox="0 0 100 100" width="26" height="26"><path d="M50 14 L82 30 v26 c0 18-14 28-32 34 C32 84 18 74 18 56 V30 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><circle cx="50" cy="48" r="8" fill="currentColor"/></svg></span>
+      <div><b>SOC Academy</b><small>منهج تدريبي تعليمي — Local Edition 2.0</small></div>
+    </div>
+    <nav class="footer-nav">
+      <button data-page="roadmap">المسار الأكاديمي</button>
+      <button data-page="events">موسوعة الأحداث</button>
+      <button data-page="labs">المختبرات</button>
+      <button data-page="socworkflow">إجراءات SOC</button>
+      <button data-page="glossary">القاموس</button>
+    </nav>
+    <div class="footer-note"><p>محتوى تدريبي تعليمي. المحاكيات قيم اختبارية وليست لقطات أنظمة حقيقية. طبّق على أجهزة افتراضية تملكها فقط.</p></div>
+  </div>
+</footer>
+
+<!-- نافذة تفاصيل الحدث -->
+<div class="modal-overlay" id="eventModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="تفاصيل الحدث">
+    <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+
+<!-- البيانات -->
+<script type="application/json" id="json-logon-types">[{"id":0,"name":"System","ar":"تسجيل دخول النظام","risk":"منخفض عادةً","description":"يُستخدم بواسطة حساب SYSTEM فقط، مثل سياق بدء تشغيل Windows. ليس تسجيل دخول لموظف أو مسؤول بشري.","where":"قد يظهر أثناء إقلاع النظام أو أنشطة النظام الداخلية. لا تتوقع عنوان IP خارجيًا في الحالة المعتادة.","normal":"Subject أو Target يشير إلى NT AUTHORITY\\SYSTEM / S-1-5-18، مع نشاط متوقع على الجهاز.","suspicious":"ظهور هوية بشرية أو سياق غير متوقع مع Type 0، أو اختلاف الجهاز/التوقيت عن دورة التشغيل المعروفة. تحقق من XML وهوية الحساب قبل الحكم.","fields":["TargetUserName / TargetUserSid","SubjectUserName / SubjectUserSid","TargetLogonId","Computer","TimeCreated"],"correlate":["4608 – Windows is starting up","6005 – Event Log service started","4688 / Sysmon 1 – process creation"],"soc":["تحقق أن الهوية هي SYSTEM فعلًا، ولا تستنتج ذلك من الرقم وحده.","راجع وقت بدء التشغيل والأحداث النظامية على الجهاز.","افحص العمليات التي بدأت في الفترة نفسها إذا كان السياق غير طبيعي.","وثّق سبب اعتبار الحدث طبيعيًا أو صعّده عند عدم تطابق الهوية والسياق."],"caution":"لا تعتبر كل Type 0 إنذارًا؛ غالبًا هو نشاط نظام طبيعي."},{"id":2,"name":"Interactive","ar":"دخول تفاعلي محلي","risk":"متوسط حسب الحساب","description":"مستخدم سجل الدخول إلى هذا الكمبيوتر في جلسة تفاعلية محلية. غالبًا عبر لوحة المفاتيح/الشاشة أو جلسة محلية على الجهاز.","where":"على الجهاز الذي أُنشئت عليه الجلسة. قد يكون عنوان المصدر محليًا أو فارغًا، ولا يعني Type 2 اتصال RDP.","normal":"موظف يسجل الدخول على جهاز العمل المعتاد، في توقيت وموقع متوقعين.","suspicious":"حساب خدمة أو Domain Admin يسجل دخولًا تفاعليًا إلى محطة غير معتادة؛ دخول خارج ساعات العمل؛ أو جهاز حساس لا يُسمح للمستخدم باستخدامه.","fields":["TargetUserName / TargetDomainName","LogonType = 2","TargetLogonId","LogonProcessName","AuthenticationPackageName","ElevatedToken"],"correlate":["4625 – محاولات فاشلة سابقة","4672 – امتيازات خاصة للجلسة","4688 / Sysmon 1 – العمليات بعد الدخول","4800 / 4801 – قفل/فتح محطة العمل"],"soc":["حدد المستخدم والجهاز المستهدف والوقت المحلي وUTC.","قارن الجهاز ومكان/شبكة المستخدم مع Baseline وسياسة الوصول.","افحص ElevatedToken واربط TargetLogonId مع 4672 والعمليات اللاحقة.","تحقق من محاولات 4625 السابقة ومن أي عملية أو اتصال غير متوقع بعد الدخول."],"caution":"لا تخلط بين Type 2 وType 10؛ الأخير خاص بالجلسات RemoteInteractive مثل RDP."},{"id":3,"name":"Network","ar":"دخول عبر الشبكة","risk":"مرتفع حسب الهدف والمصدر","description":"حساب مستخدم أو جهاز تمت مصادقته للوصول إلى هذا الكمبيوتر عبر الشبكة. من أمثلته الوصول إلى SMB shares أو موارد وخدمات شبكية.","where":"يظهر على الجهاز المستهدف الذي استقبل الوصول، وليس بالضرورة على جهاز المستخدم فقط.","normal":"اتصال متوقع بمشاركة ملفات أو خدمة، من جهاز معروف وحساب مخول.","suspicious":"مصدر غير معتاد يصل إلى ADMIN$ أو C$ أو مشاركات حساسة؛ اتصالات كثيرة إلى أجهزة متعددة؛ أو استخدام حساب بشري للوصول الإداري الشبكي دون مبرر.","fields":["TargetUserName","LogonType = 3","IpAddress / IpPort","WorkstationName","AuthenticationPackageName","TargetLogonId"],"correlate":["5140 / 5145 – Network Share access","4776 – NTLM credential validation","4768 / 4769 – Kerberos","Sysmon 3 – Network connection","4625 – failed logons"],"soc":["حدد المصدر والوجهة: 4624 Type 3 يُسجل على الجهاز الذي استقبل الاتصال.","افحص المشاركة أو الخدمة والموارد المطلوبة، ولا تفسر Type 3 على أنه دخول سطح مكتب.","اجمع حسب Source IP وTarget Account وDestination Host، وابحث عن الانتشار بين أجهزة متعددة.","اربط 5140/5145 و4776 أو Kerberos وعمليات 4688/Sysmon لتفسير النشاط."],"caution":"قد لا تتوفر IP أو Workstation في بعض سياقات Kerberos/NTLM؛ غياب الحقل ليس وحده دليلًا على التلاعب."},{"id":4,"name":"Batch","ar":"دخول مهمة مجدولة / Batch","risk":"متوسط إلى مرتفع","description":"تُنشأ جلسة لتنفيذ عملية نيابة عن مستخدم دون تدخله المباشر، مثل Batch Job أو Scheduled Task تعمل بسياق الحساب.","where":"على الجهاز الذي ينفذ المهمة. يرتبط غالبًا بمهام مجدولة أو معالجة آلية.","normal":"مهمة موثقة تعمل بحساب خدمة مخصص وفي الموعد والمسار المتوقعين.","suspicious":"حساب Domain Admin أو حساب موظف يستخدم لتشغيل مهمة غير معروفة؛ أو مهمة جديدة تشغل ملفًا من Temp/ProgramData بمستوى صلاحية مرتفع.","fields":["TargetUserName","LogonType = 4","TargetLogonId","ProcessName / ProcessId","Task Name عند توفر سجل المهمة"],"correlate":["4698 / 4702 – إنشاء/تعديل Scheduled Task","4688 / Sysmon 1 – العملية الناتجة","4672 – امتيازات الجلسة","TaskScheduler Operational log"],"soc":["حدد اسم الحساب الذي تعمل به المهمة، والجهاز والجدول الزمني المتوقع.","افحص المهمة من Task Scheduler وراجع XML: Action وTrigger وPrincipal وRunLevel.","اربط وقت بدء المهمة بحدث 4688 أو Sysmon 1 وحدد الملف وParent Process.","تحقق من مالك المهمة وتذكرة التغيير والتوقيع الرقمي وHash للملف."],"caution":"Type 4 لا يثبت إنشاء مهمة ضارة؛ السياق والـ Task XML والملف المنفذ هي عناصر الحسم."},{"id":5,"name":"Service","ar":"دخول خدمة Windows","risk":"متوسط إلى مرتفع","description":"أنشأ Service Control Manager جلسة لتشغيل خدمة Windows باستخدام حساب الخدمة المحدد.","where":"على الجهاز الذي يشغل الخدمة. قد تستخدم الخدمة LocalSystem أو LocalService أو NetworkService أو حساب خدمة مخصصًا.","normal":"خدمة نظام أو تطبيق معروفة، بمسار Binary وتوقيع ومالك وتشغيل متوقع.","suspicious":"خدمة جديدة أو معدّلة تعمل بحساب قوي، Binary في مسار قابل للكتابة من المستخدم، أو حساب خدمة يسجل دخولًا تفاعليًا.","fields":["TargetUserName","LogonType = 5","TargetLogonId","Service Name / Image Path من سجل الخدمة","ProcessName"],"correlate":["4697 – Service installed في Security إذا كانت السياسة مفعّلة","7045 – Service installed في System","7040 – Service start type changed","4688 / Sysmon 1 – process start"],"soc":["تحقق من اسم الخدمة والحساب الذي يشغلها ومسار الملف التنفيذي.","قارن الخدمة بالمخزون والتغيير المعتمد؛ افحص Publisher وDigital Signature وSHA-256.","اربط Type 5 مع 4697/7045 ووقت إنشاء الملف و4688/Sysmon 1.","افحص صلاحيات مجلد الخدمة وإمكانية الكتابة عليه، ثم صعّد أي خدمة مجهولة أو غير متوقعة."],"caution":"Type 5 متكرر وطبيعي في Windows؛ لا تصدر تنبيهًا على الرقم وحده."},{"id":7,"name":"Unlock","ar":"فتح محطة عمل مقفلة","risk":"منخفض إلى متوسط","description":"مستخدم أعاد فتح محطة عمل مقفلة. غالبًا يستكمل جلسة موجودة بدل إنشاء جلسة عمل جديدة تمامًا.","where":"على الجهاز الذي تم فتحه. غالبًا لا يكون عنوان IP خارجيًا هو العنصر الأهم.","normal":"المستخدم المعتاد يفتح جهازه خلال يوم العمل.","suspicious":"فتح حساب حساس لجهاز لا يملكه المستخدم، أو تكرار فتح جلسة في أوقات/مواقع غير متوقعة، أو نشاط يتعارض مع سجل الحضور أو سياسات الوصول.","fields":["TargetUserName","LogonType = 7","TargetLogonId / LinkedLogonId","Computer","TimeCreated"],"correlate":["4801 – Workstation unlocked عند تفعيل التدقيق المناسب","4800 – Workstation locked","4624 السابق للجلسة","4778 / 4779 – جلسات Window Station"],"soc":["تحقق من أن الحدث فتح جلسة موجودة وليس RDP جديدًا.","اربطه بحدث القفل و4624 الأصلي باستخدام الحساب والجهاز وLogon ID.","قارن وقت الفتح وهوية المستخدم وسياسة الجهاز.","افحص النشاط الذي استؤنف بعد فتح القفل إذا كان هناك تنبيه آخر."],"caution":"لا تعتبر Type 7 تسجيل دخول جديدًا من مصدر شبكة."},{"id":8,"name":"NetworkCleartext","ar":"مصادقة NetworkCleartext","risk":"مرتفع يحتاج تفسيرًا","description":"تم تمرير بيانات الاعتماد إلى حزمة المصادقة بصيغتها غير المجزأة/غير المشتقة عند مستوى الحزمة. توضح Microsoft أن حزم المصادقة المضمنة تجزّئ بيانات الاعتماد قبل إرسالها عبر الشبكة؛ لذلك اسم النوع لا يعني تلقائيًا أن كلمة المرور انتقلت كنص صريح على الشبكة.","where":"غالبًا في سياقات بعض التطبيقات أو البروتوكولات التي تستخدم آلية مصادقة تتطلب هذا النمط.","normal":"تطبيق قديم أو تكامل معروف يستخدم آلية مصادقة موثقة، مع حماية النقل وسياسة واضحة.","suspicious":"ظهور غير متوقع على خوادم أو تطبيقات لا تحتاج هذا النمط، أو وجود Basic Authentication دون TLS، أو حسابات حساسة في سياق غير متوقع.","fields":["TargetUserName","LogonType = 8","AuthenticationPackageName","LogonProcessName","IpAddress / WorkstationName","Computer"],"correlate":["4625 – فشل المصادقة السابق","4776 – NTLM validation","IIS / Application authentication logs","Network/TLS configuration evidence"],"soc":["لا تستنتج أن كلمة المرور أُرسلت عبر الشبكة بنص واضح اعتمادًا على اسم النوع فقط.","حدد التطبيق والبروتوكول وحزمة المصادقة، وراجع إعدادات TLS وسياسة Basic Authentication.","تحقق من الحساب والوجهة وعما إذا كان هذا النمط معتمدًا وموجودًا في Baseline.","إذا ظهرت مصادقة غير محمية أو غير مصرح بها، صعّد فورًا لفريق الهوية/التطبيقات وفق سياسة المؤسسة."],"caution":"مصطلح Cleartext هنا يصف كيفية تمرير بيانات الاعتماد إلى Authentication Package، وليس حكمًا بأن المرور الشبكي غير مشفر."},{"id":9,"name":"NewCredentials","ar":"جلسة ببيانات اعتماد صادرة مختلفة","risk":"متوسط إلى مرتفع","description":"استنسخ البرنامج رمز الدخول الحالي وحدد بيانات اعتماد مختلفة للاتصالات الصادرة. تظل الهوية المحلية للجلسة كما هي، بينما تستخدم اتصالات الشبكة الصادرة بيانات الاعتماد الجديدة. مثال إداري معروف: runas /netonly.","where":"على الجهاز الذي أُنشئت عليه الجلسة. قد تُستخدم بيانات الاعتماد الجديدة عند الوصول إلى موارد بعيدة.","normal":"مسؤول يستخدم runas /netonly أو أداة إدارة معتمدة للاتصال بدومين/خادم آخر.","suspicious":"استخدام بيانات اعتماد مسؤول من جهاز مستخدم عادي، أو حسابات صادرة غير متوقعة، أو اتصالات لاحقة لأجهزة حساسة دون تغيير محلي واضح.","fields":["TargetUserName (الهوية المحلية)","LogonType = 9","TargetOutboundUserName","TargetOutboundDomainName","TargetLogonId / LinkedLogonId"],"correlate":["4648 – Explicit credentials","4776 – NTLM credential validation","4768 / 4769 – Kerberos","Sysmon 3 – outbound network connection"],"soc":["افصل بين هوية الجلسة المحلية والبيانات الصادرة: راجع TargetOutboundUserName/Domain.","اربط الحدث بـ4648 وحدد العملية التي طلبت بيانات الاعتماد.","ابحث عن الاتصالات اللاحقة إلى الأجهزة والخدمات، وعن 4776 أو Kerberos على جهة التحقق.","تحقق من أن استخدام الحساب البديل متوقع ومصرح به؛ لا تعتبر runas /netonly ضارًا تلقائيًا."],"caution":"هذا النوع لا يعني أن المستخدم المحلي أصبح الحساب البديل؛ الفرق مهم عند تحليل الهوية والصلاحيات."},{"id":10,"name":"RemoteInteractive","ar":"دخول تفاعلي عن بُعد (RDP)","risk":"مرتفع على الأنظمة الحساسة","description":"سجل مستخدم الدخول إلى الجهاز عن بعد باستخدام Terminal Services أو Remote Desktop. يظهر هذا النوع على الجهاز المستهدف.","where":"على جهاز Windows الذي استقبل جلسة RDP، وليس فقط على جهاز العميل.","normal":"اتصال من Jump Server أو VPN معتمد، لحساب مسموح له، وفي نافذة عمل أو تغيير معروفة.","suspicious":"RDP من مصدر جديد أو بلد/شبكة غير معتادة؛ حساب خدمة يستخدم RDP؛ دخول Admin خارج نافذة التغيير؛ نجاح بعد محاولات 4625؛ أو جلسات متزامنة غير متوقعة.","fields":["TargetUserName / TargetDomainName","LogonType = 10","IpAddress / IpPort","WorkstationName","TargetLogonId","RestrictedAdminMode","ElevatedToken"],"correlate":["4625 – محاولات RDP فاشلة","4778 / 4779 – إعادة اتصال/قطع Window Station","1149 – RemoteConnectionManager authentication (عند توفر القناة)","21 / 24 / 25 – LocalSessionManager session lifecycle (عند توفرها)","4672 / 4688 / Sysmon 1"],"soc":["حدد الجهاز المستهدف والحساب وIP المصدر؛ تأكد هل المصدر هو VPN أو RD Gateway أو Jump Host.","تحقق من أن الحساب ضمن Remote Desktop Users أو مجموعة/سياسة مخولة، وراجع نافذة التغيير.","اربط 4625/4624 و4778/4779 وسجلات TerminalServices، ثم راجع TargetLogonId و4672.","افحص العمليات بعد الجلسة، وخصوصًا أدوات إدارة الحسابات وPowerShell والاتصالات الجديدة.","إذا كان الدخول غير مصرح به، اتبع آلية المؤسسة لتعطيل الجلسة/الحساب أو عزل الجهاز مع حفظ الأدلة والتصعيد."],"caution":"قد يظهر عنوان IP بوابة وسيطة بدل عنوان جهاز المستخدم الأصلي؛ افحص VPN/RD Gateway logs قبل نسبة الاتصال لمصدره."},{"id":11,"name":"CachedInteractive","ar":"دخول تفاعلي باستخدام بيانات مخزنة","risk":"متوسط حسب الجهاز","description":"سجل المستخدم الدخول باستخدام بيانات اعتماد مجال مخزنة محليًا على الجهاز، دون الاتصال بوحدة تحكم المجال للتحقق من بيانات الاعتماد في لحظة الدخول.","where":"شائع على أجهزة محمولة أو محطات عمل عند عدم توفر Domain Controller وقت تسجيل الدخول.","normal":"موظف يدخل إلى جهاز موثوق أثناء العمل دون اتصال بالشبكة المؤسسية.","suspicious":"استخدام حساب حساس على جهاز غير معتاد مع غياب اتصال بالدومين، أو جهاز مفقود/غير موثوق، أو سلوك لاحق يدل على إساءة استخدام جلسة محلية.","fields":["TargetUserName","LogonType = 11","Computer","TargetLogonId","LogonProcessName","AuthenticationPackageName"],"correlate":["4624 – جلسة الدخول","4768 / 4776 – عند عودة الاتصال قد تظهر مصادقات لاحقة","Sysmon 1 / 4688 – النشاط بعد الدخول","Device management / VPN connection history"],"soc":["تحقق من ملكية الجهاز وحالته (محمول/خارج الشبكة/غير متصل).","لا تستنتج من غياب 4768 في نفس اللحظة أن المصادقة مزورة؛ تحقق من الاتصال بالدومين.","راجع ما نُفذ محليًا أثناء الجلسة وسلوك الجهاز عند عودته للشبكة.","صعّد عند جهاز مفقود أو غير مُدار أو حساب عالي الامتياز لا ينبغي استخدامه عليه."],"caution":"عدم اتصال DC وقت الدخول جزء من تعريف هذا النوع؛ افصل بين المصادقة المخزنة والتحقق الفوري عبر الشبكة."},{"id":12,"name":"CachedRemoteInteractive","ar":"جلسة RemoteInteractive مخزنة","risk":"مرتفع حسب المصدر","description":"مكافئ لنوع RemoteInteractive في هذا السياق، ويُستخدم هذا النوع لأغراض التدقيق الداخلي. لا تفترض أنه نمط مختلف من بروتوكول الوصول لمجرد رقم 12.","where":"قد يظهر في تدقيق جلسات الدخول البعيد حسب سياق Windows وإصدار النظام.","normal":"سياق جلسة بعيدة متوقع ومتوافق مع سجلات Remote Desktop والبنية الوسيطة.","suspicious":"مصدر أو حساب غير متوقع، أو عدم تطابق مع جلسات Terminal Services وVPN، أو حساب لا يسمح له بالوصول البعيد.","fields":["TargetUserName","LogonType = 12","IpAddress / WorkstationName عند توفرهما","TargetLogonId","Computer"],"correlate":["4624 Type 10 – RemoteInteractive","4778 / 4779","TerminalServices Operational logs","VPN / RD Gateway records","4672 / 4688"],"soc":["تعامل معه كجلسة RemoteInteractive في التحليل الأولي، مع الاحتفاظ بكون القيمة 12 كما سُجلت.","قارن تفاصيل الجلسة بسجلات RDP والبوابة وVPN.","افحص الحساب والمصدر والوقت والصلاحيات والأنشطة اللاحقة.","لا تحول Type 12 إلى Type 10 في البيانات الخام؛ سجّل القيمة الأصلية وأضف تفسيرًا تطبيعيًا منفصلًا عند الحاجة."],"caution":"النوع 12 مذكور في جدول Microsoft لأغراض التدقيق الداخلي؛ لا تخلطه مع Type 11 CachedInteractive."},{"id":13,"name":"CachedUnlock","ar":"فتح جلسة ببيانات اعتماد مخزنة","risk":"منخفض إلى متوسط","description":"نوع تدقيق مرتبط بفتح محطة العمل باستخدام سياق بيانات اعتماد مخزنة. وثائق Microsoft تسميه CachedUnlock وتصفه بإيجاز بأنه Workstation logon.","where":"على محطة العمل التي يجري فتحها، وقد يرتبط بعمل دون اتصال بوحدة تحكم المجال.","normal":"مستخدم يفتح جهازًا موثوقًا أثناء تعذر الاتصال بوحدة تحكم المجال.","suspicious":"فتح جهاز حساس بحساب غير معتاد، أو جهاز خارج إدارة المؤسسة، أو عدم اتساق مع هوية المستخدم وتوقيت الوصول.","fields":["TargetUserName","LogonType = 13","Computer","TargetLogonId","TimeCreated"],"correlate":["4801 – Workstation unlocked إذا تم تفعيل التدقيق","4624 السابق للجلسة","Device/VPN inventory","4688 / Sysmon 1 عند نشاط لاحق"],"soc":["تحقق من الجهاز وإمكان عدم اتصاله بالدومين وقت الحدث.","اربطه بسجل القفل/الفتح والجلسة السابقة إن توفرت.","راجع هوية المستخدم ومطابقة الجهاز مع إدارة الأصول.","افحص الأنشطة اللاحقة إذا كان الحساب حساسًا أو الجهاز غير متوافق."],"caution":"لا تخلطه مع Type 7 Unlock؛ اذكر القيمة كما ظهرت في الحدث ولا تستبدلها بتفسير تقريبي."}]</script>
+<script type="application/json" id="json-soc-workflow">[{"n":"01","title":"استلام التنبيه والتحقق من جودة البيانات","en":"Alert Intake & Validation","purpose":"تأكد أولًا أن ما وصل إلى الـ SIEM يمثل حدثًا حقيقيًا من المصدر المتوقع، وأن البيانات كافية للتحليل.","tasks":["اقرأ اسم القاعدة وسبب إطلاقها ودرجة الخطورة والوقت والنطاق الزمني المستخدم.","تحقق من Hostname وEvent Source وChannel وProvider وEvent ID، ولا تخلط IDs المتشابهة بين Security وSysmon.","افحص وقت الحدث ووقت الاستقبال وفرق UTC/Local Time، وتأكد من مزامنة NTP.","تحقق من اكتمال الحقول الأساسية ومن أن Windows Audit Policy أو Sysmon Configuration كانت تسجل هذا النوع.","افتح الحدث الخام/XML، واحتفظ بنسخة أو رابط الحدث ومعرف التنبيه."],"questions":["هل مصدر البيانات موثوق ومتصل؟","هل التنبيه مكرر أو ناتج عن Parser/Field mapping خاطئ؟","هل يوجد فقد في السجلات أو تأخير في ingestion؟"],"evidence":"Alert ID، اسم القاعدة وإصدارها، Host، Channel، Event ID، EventRecordID، TimeCreated، وقت الاستقبال، Raw XML.","exit":"الحدث صحيح وقابل للتحليل، أو تم توثيق مشكلة البيانات وإرسالها لمالك منصة SIEM."},{"n":"02","title":"تحديد الهوية والأصل والنطاق","en":"Identity, Asset & Scope","purpose":"اعرف من قام بالفعل، وعلى أي جهاز، وما الحساب/الكائن المستهدف، قبل وصف السلوك بأنه مشبوه.","tasks":["افصل بين Subject (المنفذ/الفاعل) وTarget أو New Logon (الحساب الذي استهدفه الحدث).","حدد هل الحساب Domain أو Local أو Computer أو Service Account، وهل هو مميز Privileged.","حدد الجهاز المتأثر ودوره: Workstation أو Member Server أو Domain Controller أو File Server.","حوّل IP إلى الأصل المعروف باستخدام CMDB وDHCP وVPN وEDR inventory؛ لا تعتمد على hostname وحده.","اجمع الأحداث المرتبطة بنفس المستخدم أو الجهاز أو عنوان المصدر عبر نافذة زمنية مناسبة."],"questions":["هل هذا الحساب مسموح له على هذا الأصل؟","هل مصدر الاتصال جهاز مُدار أم Jump Host/VPN؟","هل توجد أصول أخرى تأثرت؟"],"evidence":"User/SID، Group Membership، Host Role، IP/Port، Asset Owner، VPN/NAT context، Business Owner.","exit":"تحديد الحساب والجهاز والمصدر والنطاق الأولي بدرجة ثقة واضحة."},{"n":"03","title":"تحليل الحدث والحقول الأساسية","en":"Event & Field Analysis","purpose":"فسّر ما يقوله الحدث بالفعل، وما لا يقوله. الرقم وحده لا يثبت نية المهاجم ولا نجاح الوصول إلى هدف نهائي.","tasks":["راجع حقول الحدث الخاصة به، وقارن General مع Details/XML.","في Authentication افحص LogonType وStatus/SubStatus وAuthenticationPackageName وLogonProcessName.","في Process افحص Image وCommandLine وParentImage وPID وProcessGuid وHash.","في File/Registry/Share افحص ObjectName أو TargetFilename أو Registry path والصلاحيات المطلوبة/الممنوحة.","في Defender افصل بين Detection وAction وAction success/failure."],"questions":["ما الحدث المحدد الذي وقع؟","أي حقل يثبت ذلك؟","هل الحقل غائب لأنه غير متاح أم لأن التسجيل لم يُفعّل؟"],"evidence":"لقطة/تصدير XML، قائمة الحقول المستخرجة، Hashes، Command Line، Logon ID، Process GUID، Status Codes.","exit":"وصف تقني دقيق للحدث مدعوم بالحقول، دون مبالغة في الاستنتاج."},{"n":"04","title":"الربط وبناء التسلسل الزمني","en":"Correlation & Timeline","purpose":"ادمج الإشارات المستقلة لتكوين قصة حادث قابلة للتحقق، مع مراعاة أن بعض الـ IDs تظهر على أجهزة مختلفة.","tasks":["اربط Logon ID داخل الجهاز نفسه بين 4624 و4672 وأحداث الجلسة ذات الصلة.","اربط ProcessGuid وParentProcessGuid في Sysmon بدل الاعتماد على PID وحده بسبب إعادة استخدام PID.","اربط Security 4688 مع Sysmon 1، ثم DNS 22 وNetwork 3 وFile 11 وRegistry 12–14 عند توفرها.","اربط 4625 و4771 و4776 مع نجاح 4624 لاحقًا، مع تمييز مكان تسجيل كل حدث: DC أم الجهاز الهدف.","رتّب الأحداث حسب UTC، وأضف وقت الاستقبال لتفسير تأخر جمع السجلات."],"questions":["ما أول نشاط؟ وما آخر نشاط؟","هل تسلسل الأحداث متسق؟","ما الأدلة المؤيدة والمعارضة للفرضية؟"],"evidence":"Timeline يحتوي الوقت وHost وUser وSource وEvent ID وسبب الربط ومصدر كل معلومة.","exit":"خط زمني يوضح التسلسل ونقاط عدم اليقين والروابط المثبتة."},{"n":"05","title":"تقييم الأثر والانتشار والشدة","en":"Impact & Severity Assessment","purpose":"حدد مدى خطورة النشاط وتأثيره المحتمل قبل اتخاذ إجراء قد يؤثر على العمل.","tasks":["قيّم حساسية الحساب والأصل والبيانات والأنظمة التابعة.","تحقق هل حدث وصول فعلي أو تنفيذ أو تغيير صلاحيات أو إنشاء Persistence، أم مجرد محاولة فاشلة.","ابحث عن نفس IOC أو الحساب أو المصدر على أصول أخرى، وحدد نطاق الانتشار.","راجع EDR/Defender وحالة العزل/الحذف/الفشل، ولا تعتبر Detection مساويًا للمعالجة.","قيّم الثقة Confidence والأثر Impact والإلحاح Urgency منفصلة قدر الإمكان."],"questions":["هل توجد دلائل على نجاح النشاط؟","هل التأثير محصور أم متعدد الأجهزة؟","هل هناك حساب عالي الامتياز أو أصل حرج؟"],"evidence":"قائمة الأصول والحسابات المتأثرة، مؤشرات الاختراق، حالة EDR، أدلة التنفيذ/التغيير، تقدير الثقة والأثر.","exit":"درجة شدة مبررة ونطاق متأثر محدد بما هو مثبت فقط."},{"n":"06","title":"الاستجابة والاحتواء وفق الصلاحيات","en":"Response & Containment","purpose":"نفّذ الإجراء المتناسب مع الدليل وبحسب صلاحيات وإجراءات المؤسسة؛ محلل L1 لا ينفذ تغييرات عالية الأثر دون تفويض.","tasks":["اتبع Runbook المؤسسة وحدد مالك قرار الاحتواء: SOC L2/Incident Responder/IT/Identity.","عند اختراق حساب: نسّق تعطيل الحساب أو تغيير كلمة المرور وإبطال الجلسات/الرموز حسب منصة الهوية.","عند جهاز متأثر: اطلب عزل EDR/Network وفق التفويض، واحفظ أدلة الذاكرة/القرص قبل أي إجراء قد يطمسها.","عند اتصال ضار: نسّق حجب الوجهة أو المصدر مع Network/SOC Engineering بعد التحقق من NAT والخدمات المشتركة.","راقب نجاح الإجراء وآثاره الجانبية، ولا تفترض أن الضغط على زر Remediate يعني اكتمال الاحتواء."],"questions":["هل الإجراء مصرح به؟","هل يوقف الضرر دون تعطيل خدمة حرجة؟","هل تم حفظ الأدلة قبل التغيير؟"],"evidence":"اسم صاحب الموافقة، وقت الإجراء، الأداة، نتيجة التنفيذ، معرف الطلب، أثر الإجراء.","exit":"تم الاحتواء أو التصعيد لجهة مخولة مع تحديد الإجراء المطلوب وسبب الاستعجال."},{"n":"07","title":"التصعيد والتواصل وإدارة الحالة","en":"Escalation & Communication","purpose":"سلّم حالة مكتملة لزميل L2 أو فريق الاستجابة، بحيث يستطيع استكمال التحقيق دون إعادة العمل من البداية.","tasks":["صعّد فورًا عند وجود Domain Admin/Privileged Access غير مبرر، اختراق مؤكد، انتشار، Malware نشط، أو أصل حرج.","أرفق ملخصًا من سطرين: ماذا حدث، أين، متى، الحساب/الأصل، ولماذا هو مهم.","أرفق Timeline والأدلة الخام والحقول المهمة والاستعلامات والنتائج السلبية أيضًا.","اذكر ما تم اتخاذه ومن وافق عليه وما لم يتم تنفيذه بعد.","حدد سؤالًا/قرارًا واضحًا مطلوبًا من الفريق المستقبل، ولا تكتفِ بعبارة “يرجى المراجعة”."],"questions":["هل يعرف الفريق المستقبل ما الذي يحتاج اتخاذ قرار؟","هل مستوى الثقة وحدود الاستنتاج موضحة؟","هل تم إخطار أصحاب الخدمة/الهوية حسب السياسة؟"],"evidence":"Ticket، Severity، Timeline، IOCs، Query links، Screenshots/XML، Actions، Contacts، Pending questions.","exit":"تم استلام التصعيد من الجهة المناسبة مع تحديث الحالة والمالك والوقت."},{"n":"08","title":"التوثيق والإغلاق والتحسين","en":"Documentation & Closure","purpose":"أغلق الحالة عندما تكون معايير الإغلاق متحققة، مع توثيق ما ثبت وما لم يثبت وما ينبغي تحسينه.","tasks":["اكتب ملخصًا تنفيذيًا واضحًا ثم التفاصيل الفنية والأدلة.","صنّف النتيجة: True Positive / Benign True Positive / False Positive / Inconclusive وفق تصنيف المؤسسة.","سجّل السبب الجذري إن ثبت، أو اكتب “غير محدد” بدل التخمين.","وثّق الأدلة المؤيدة والمعارضة، وسبب عدم اتخاذ بعض الإجراءات، وأي حدود في التسجيل.","اقترح تحسين Detection Rule أو Audit Policy أو Sysmon filtering أو Asset/Identity baseline، ثم راجعها مع مالك المنصة."],"questions":["هل يمكن لمراجع مستقل إعادة بناء ما حدث؟","هل لكل استنتاج دليل؟","هل عولجت فجوة التسجيل أو الكشف؟"],"evidence":"Incident summary، Timeline، Classification، Root cause/unknown، Actions، Lessons learned، Detection tuning request.","exit":"الحالة مكتملة أو مسلّمة بوضوح، مع توثيق الدروس المستفادة ومتابعة التحسين."}]</script>
+<script type="application/json" id="json-severity">[["حرج / Critical","اختراق مؤكد أو نشاط نشط يؤثر على Domain Controller أو حسابات Tier-0 أو بيانات/خدمات حرجة، أو انتشار واسع.","تصعيد فوري حسب Incident Response Plan؛ لا تنتظر اكتمال كل التحليل."],["عالٍ / High","دخول غير مصرح مرجح لحساب مميز، تنفيذ أو Persistence على أصل مهم، أو Malware لم تتم معالجته.","أبلغ L2/IR فورًا، وحدد قرار الاحتواء والمالك."],["متوسط / Medium","نشاط غير معتاد مدعوم ببعض الأدلة لكن نطاقه محدود أو نجاحه غير محسوم.","واصل التحقق ضمن SLA، واجمع السياق، وصعّد عند ظهور مؤشرات إضافية."],["منخفض / Low","نشاط متوقع أو محاولة فاشلة دون دلائل على نجاحها أو أثرها، مع وجود تفسير مقبول.","وثّق السبب والأدلة وأغلق وفق سياسة المؤسسة، أو حسّن القاعدة إذا كانت كثيرة الضوضاء."]]</script>
+<script type="application/json" id="json-toolkit">[{"id":"w-el","group":"wevtutil","level":"memorize","title":"عرض جميع قنوات السجلات","summary":"اكتشف أسماء القنوات المتاحة على الجهاز، ومنها Security وSystem وPowerShell وSysmon إذا كانت مثبتة.","command":"wevtutil el","when":"عندما تريد معرفة اسم القناة الصحيح قبل الاستعلام أو التأكد من وجود قناة Operational.","interpret":"المخرجات قائمة بأسماء القنوات. وجود القناة لا يعني أن كل أنواع الأحداث مفعلة أو أن السجل يحتوي بيانات.","caution":"قراءة فقط؛ لا يغيّر إعدادات النظام.","tags":["wevtutil","channels","read-only"]},{"id":"w-gl","group":"wevtutil","level":"memorize","title":"عرض إعدادات قناة أو سجل","summary":"يعرض خصائص Log مثل حالة التفعيل والحجم وموقع ملف السجل وسياسة الاحتفاظ.","command":"wevtutil gl Security","when":"عند التحقق من إعدادات Security Log أو سبب غياب/توقف التسجيل.","interpret":"اقرأ enabled وmaxSize وlogFileName وretention/autoBackup حسب ما يعرضه النظام.","caution":"قراءة فقط. قد تحتاج صلاحيات أعلى لبعض المعلومات أو الأجهزة.","tags":["wevtutil","log configuration"]},{"id":"w-qe","group":"wevtutil","level":"memorize","title":"الاستعلام عن Event ID محدد","summary":"يعرض آخر 50 حدثًا من Security يحمل Event ID 4625 بترتيب عكسي زمنيًا.","command":"wevtutil qe Security /q:\"*[System[(EventID=4625)]]\" /rd:true /c:50 /f:text","when":"في مختبر محلي أو Runbook يطلب مراجعة Security Log مباشرة.","interpret":"/q يحدد XPath Query، و/rd:true يعرض الأحدث أولًا، و/c:50 يحدد العدد، و/f:text يحدد شكل الإخراج.","caution":"لا يفترض وجود الأحداث: تحقق من Audit Policy وفترة التسجيل والقناة.","tags":["wevtutil","XPath","4625"]},{"id":"w-rdp","group":"wevtutil","level":"understand","title":"فلترة RDP Logon Type 10","summary":"يبحث عن أحداث 4624 التي يحتوي EventData فيها على LogonType = 10.","command":"wevtutil qe Security /q:\"*[System[(EventID=4624)] and EventData[Data[@Name='LogonType']='10']]\" /rd:true /c:50 /f:text","when":"عند مراجعة جلسات RemoteInteractive على الجهاز المستهدف.","interpret":"Type 10 يشير إلى RemoteInteractive مثل جلسة RDP. افحص TargetUserName وIpAddress وWorkstationName والوقت وسياق VPN/RD Gateway.","caution":"Type 10 ليس دليل اختراق. غياب IP أو Workstation لا ينفي الجلسة.","tags":["wevtutil","RDP","LogonType 10"]},{"id":"w-epl","group":"wevtutil","level":"memorize","title":"تصدير السجل إلى EVTX","summary":"يحفظ نسخة من Security Log في ملف يمكن فتحه لاحقًا بواسطة Event Viewer.","command":"wevtutil epl Security C:\\Evidence\\Security.evtx","when":"عندما يطلب Runbook حفظ الأدلة أو نقل نسخة من السجل للمراجعة.","interpret":"افتح الملف عبر Event Viewer → Action → Open Saved Log. احتفظ بوقت التصدير والجهاز ومصدر الملف ضمن سلسلة توثيق الأدلة.","caution":"أنشئ مجلد Evidence أولًا، واحفظ الملف في موقع آمن بصلاحيات مناسبة. التصدير لا يغني عن حفظ بيانات القضية.","tags":["wevtutil","EVTX","evidence"]},{"id":"w-gli","group":"wevtutil","level":"understand","title":"عرض معلومات حالة السجل","summary":"يعرض معلومات إضافية عن حالة سجل الأحداث، مثل حجم الملف وبعض التوقيتات والخصائص المتاحة.","command":"wevtutil gli Security","when":"للتأكد من حالة السجل ومعلوماته أثناء التحقق من مشكلة جمع أو تسجيل.","interpret":"قارن المعلومات بالسياق وبالوقت المتوقع؛ لا تعتبر عدد السجلات أو حجم الملف وحده دليلًا على اكتمال التسجيل.","caution":"قراءة فقط؛ تفاصيل المخرجات قد تختلف حسب القناة وإصدار Windows.","tags":["wevtutil","log info"]},{"id":"w-gp","group":"wevtutil","level":"reference","title":"معلومات Event Publisher","summary":"يعرض بيانات Publisher/Provider المسجل على النظام، وقد يساعد في فحص مصدر أحداث قناة معينة.","command":"wevtutil gp Microsoft-Windows-Sysmon /ge:true","when":"عند الحاجة إلى معلومات Provider أو metadata متقدمة أثناء troubleshooting.","interpret":"استخدم اسم Provider الصحيح من خصائص الحدث أو XML؛ لا تخلط Publisher مع اسم القناة.","caution":"مرجع تشخيصي متقدم، وليس أمر triage يوميًا.","tags":["wevtutil","provider","publisher"]},{"id":"w-sl","group":"wevtutil","level":"reference","title":"تغيير إعدادات قناة — مرجعي فقط","summary":"يمكن استخدام set-log لتغيير خصائص قناة، مثل تمكينها أو تعديل حجمها، بحسب الصلاحيات والسياسة.","command":"wevtutil sl Microsoft-Windows-PowerShell/Operational /e:true","when":"فقط عندما يطلب Runbook إداري معتمد تفعيل قناة محددة، وبعد التحقق من سياسة التسجيل والتغيير.","interpret":"الأمر يغير حالة القناة وليس مجرد استعلام. تحقق من النتيجة وسجّل التغيير والمالك والوقت.","caution":"قد يحتاج صلاحيات Administrator. لا تطبقه على الإنتاج أو القنوات الحساسة دون تغيير معتمد؛ تفعيل التسجيل قد يؤثر على الخصوصية والحجم والأداء.","tags":["wevtutil","configuration","admin"]},{"id":"w-cl","group":"wevtutil","level":"reference","title":"مسح سجل — تعرف عليه ولا تستخدمه في triage","summary":"يوجد أمر لمسح قناة Event Log، لكنه ليس خطوة تحقيق عادية وقد يزيل أدلة مهمة.","command":"wevtutil cl LOG_NAME","when":"للمعرفة النظرية فقط أو في إجراء إداري استثنائي مصرح ومخطط، وليس كجزء من استجابة SOC الروتينية.","interpret":"مسح سجل Security قد يولد حدث 1102 إذا كانت آلية التسجيل تعمل؛ لا تعتمد على ذلك بدل حفظ الأدلة.","caution":"خطر مرتفع: لا تشغله في مختبر تعليمي عادي أو على بيئة إنتاجية. احفظ الأدلة واستشر مسؤول الحادث أولًا.","tags":["wevtutil","destructive","restricted"]},{"id":"ps-basic","group":"powershell","level":"memorize","title":"البحث باستخدام Get-WinEvent","summary":"الصيغة الأساسية الموصى بها للبحث حسب القناة والحدث والوقت بدل جلب كل السجل ثم فلترته بعد التحميل.","command":"Get-WinEvent -FilterHashtable @{ LogName='Security'; Id=4624,4625; StartTime=(Get-Date).AddHours(-24) } | Select-Object TimeCreated, Id, MachineName, Message","when":"عندما تحتاج تحققًا محليًا أو قراءة أحداث Windows داخل PowerShell.","interpret":"حدد LogName وId وStartTime مبكرًا لتقليل البيانات. افحص TimeCreated وId وMessage، ثم افتح XML عند الحاجة للحقول الدقيقة.","caution":"قد تحتاج PowerShell بصلاحيات مناسبة لقراءة بعض السجلات. إذا لم توجد نتائج، تحقق من اسم القناة والفترة وسياسة التدقيق.","tags":["PowerShell","Get-WinEvent","FilterHashtable"]},{"id":"ps-xml","group":"powershell","level":"understand","title":"استخدام FilterXPath","summary":"يمرر XPath لتصفية الأحداث في القناة، ويشبه من حيث الفكرة XML Query المستخدم في Custom View.","command":"Get-WinEvent -LogName Security -FilterXPath \"*[System[(EventID=4625)]]\" -MaxEvents 50","when":"عند الحاجة إلى فلترة بنمط XPath أو إعادة استخدام منطق Custom View.","interpret":"الاستعلام يحدد EventID داخل System. اختبره على نافذة زمنية أو عدد محدود ثم قارن النتائج بالحدث الخام.","caution":"XPath حساس لأسماء الحقول وبنية XML. ابدأ باستعلام بسيط ثم أضف الشروط تدريجيًا.","tags":["PowerShell","XPath","XML"]},{"id":"ps-sysmon","group":"powershell","level":"understand","title":"قراءة Sysmon Process Creation","summary":"يبحث عن Sysmon Event ID 1 في قناة Sysmon Operational.","command":"Get-WinEvent -FilterHashtable @{ LogName='Microsoft-Windows-Sysmon/Operational'; Id=1; StartTime=(Get-Date).AddHours(-12) } -MaxEvents 100 | Select-Object TimeCreated, Id, Message","when":"في تحليل إنشاء العمليات محليًا، خصوصًا ParentImage وCommandLine وProcessGuid.","interpret":"اربط ProcessGuid وParentProcessGuid، ولا تعتمد على PID وحده بسبب إعادة استخدام أرقام العمليات.","caution":"تأكد من تثبيت Sysmon وتفعيل Process Create في Configuration. القناة قد لا تكون موجودة.","tags":["PowerShell","Sysmon","Process"]},{"id":"ps-remote","group":"powershell","level":"reference","title":"قراءة أحداث جهاز بعيد","summary":"يمكن Get-WinEvent من الاستعلام عن جهاز بعيد عند توفر صلاحيات واتصال وإعدادات إدارة مناسبة.","command":"Get-WinEvent -ComputerName 'SERVER01' -FilterHashtable @{ LogName='Security'; Id=4625; StartTime=(Get-Date).AddHours(-4) } -MaxEvents 100","when":"عند تنفيذ Runbook يسمح بالقراءة عن بعد، أو عند التحقق من جهاز محدد دون جلسة تفاعلية.","interpret":"افحص فشل الاتصال والصلاحيات وFirewall وRemote Event Log Management. لا تفترض أن عدم الاتصال يعني عدم وجود أحداث.","caution":"قد تتطلب إعدادات Windows Event Log Remote Management وRPC/Firewall وصلاحيات مناسبة. استخدم SIEM أو أدوات الإدارة المؤسسية إذا كانت الطريقة المعتمدة مختلفة.","tags":["PowerShell","remote","advanced"]},{"id":"siem-spl","group":"siem","level":"memorize","title":"منطق بحث Splunk الأساسي","summary":"هذا مثال توضيحي لتجميع محاولات الدخول الفاشلة حسب المصدر والجهاز. أسماء الحقول تعتمد على الـ Add-on وField Mapping.","command":"index=wineventlog EventCode=4625 earliest=-24h\n| stats count dc(TargetUserName) as distinct_users values(TargetUserName) as users by src_ip, host\n| sort - count","when":"ابدأ من Saved Search المعتمدة لدى فريقك، ولا تفترض أن الحقول src_ip أو TargetUserName موجودة بنفس الاسم في كل بيئة.","interpret":"تجميع count وdistinct_users حسب المصدر والجهاز يساعد على ملاحظة نمط يستحق المراجعة. أضف threshold وallow-list وbaseline وفق بيئة المؤسسة.","caution":"المثال قالب تعليمي؛ تحقق من sourcetype وindex والحقول الفعلية قبل الاستخدام.","tags":["Splunk","SPL","saved search"]},{"id":"siem-kql","group":"siem","level":"understand","title":"منطق بحث Sentinel KQL","summary":"مثال تعليمي على SecurityEvent. قد تستخدم مؤسستك WindowsEvent أو ASIM أو جداول/حقولًا مختلفة.","command":"SecurityEvent\n| where EventID == 4625\n| where TimeGenerated > ago(24h)\n| summarize Attempts=count(), TargetUsers=dcount(Account), Accounts=make_set(Account, 20) by IpAddress, Computer, bin(TimeGenerated, 15m)\n| where Attempts >= 10","when":"استخدم الجدول والحقول المعتمدة في Workspace لديك، وابدأ من Analytics Rule أو Saved Query الموجودة.","interpret":"النتيجة تجمع محاولات 4625 حسب IP والجهاز وفواصل 15 دقيقة. العتبة 10 مجرد مثال تدريبي وليست قيمة عالمية.","caution":"تحقق من schema والـ connector. لا تنقل الاستعلام كما هو إلى بيئة مختلفة دون مراجعة.","tags":["Sentinel","KQL","analytics"]},{"id":"siem-correlation","group":"siem","level":"reference","title":"الربط بين الفشل والنجاح","summary":"منطق التحقيق يبحث عن نجاح 4624 بعد سلسلة فشل 4625 خلال نافذة زمنية، مع ربط الحساب والمصدر والجهاز. التنفيذ يختلف حسب schema.","command":"// Investigation logic\n// 1) Find repeated 4625 by account + source + target host\n// 2) Search subsequent 4624 for the same account/host\n// 3) Compare time, LogonType, IP, Workstation and Status/SubStatus\n// 4) Validate VPN/NAT and known service-account behavior","when":"عند وجود تنبيه Brute Force أو Password Spraying، أو عندما تريد التحقق من احتمال نجاح دخول بعد الفشل.","interpret":"الارتباط الزمني وحده لا يثبت أن الفشل والنجاح من نفس الشخص؛ تحقق من الهوية والمصدر والجهاز ونوع المصادقة.","caution":"لا تخلط أحداث Domain Controller مع أحداث الجهاز الهدف. قد يختلف مكان تسجيل الحدث حسب بروتوكول المصادقة.","tags":["correlation","4624","4625"]}]</script>
+<script type="application/json" id="json-custom-views">[
+ {
+  "id": "auth",
+  "title": "Authentication · نجاح وفشل الدخول",
+  "tag": "أساسي جدًا · SOC L1",
+  "channel": "Security",
+  "ids": "4624,4625,4634,4648,4672",
+  "why": "رؤية نشاط المصادقة والجلسات المميزة في نافذة واحدة. ابدأ بها عند فرز تنبيه دخول غير معتاد.",
+  "scope": "Windows Logs → Security",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[(EventID=4624 or EventID=4625 or EventID=4634 or EventID=4648 or EventID=4672)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Security'\n  Id = 4624,4625,4634,4648,4672\n  StartTime = (Get-Date).AddHours(-24)\n} | Select-Object TimeCreated, Id, MachineName, Message | Format-List",
+  "caution": "قد يكون حجم 4624 كبيرًا جدًا. ابدأ بوقت قصير أو جهاز/حساب محدد بعد المعاينة، ولا تعتبر 4672 دليل تصعيد بحد ذاته."
+ },
+ {
+  "id": "rdp",
+  "title": "RDP · Logon Type 10",
+  "tag": "تحقيق دخول بعيد",
+  "channel": "Security",
+  "ids": "4624 فقط + LogonType=10",
+  "why": "يعرض جلسات RemoteInteractive فقط بدل جميع أحداث الدخول. مفيد لمراجعة مصدر جلسة RDP والحساب والجهاز المستهدف.",
+  "scope": "Security · EventData filter",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[EventID=4624] and EventData[Data[@Name='LogonType']='10']]</Select>\n  </Query>\n</QueryList>",
+  "ps": "$xml = @'\n<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[EventID=4624] and EventData[Data[@Name='LogonType']='10']]</Select>\n  </Query>\n</QueryList>\n'@\nGet-WinEvent -FilterXml ([xml]$xml) -MaxEvents 300 |\n  Select-Object TimeCreated, Id, MachineName, Message | Format-List",
+  "caution": "عنوان IP قد يكون عنوان VPN أو RD Gateway أو Jump Server. راجع سجلات البوابة قبل نسبة الاتصال إلى جهاز المستخدم الأصلي."
+ },
+ {
+  "id": "accounts",
+  "title": "Account Management · إدارة الحسابات والمجموعات",
+  "tag": "أساسي · Identity",
+  "channel": "Security",
+  "ids": "4720,4722,4724,4725,4726,4728,4729,4732,4733,4740,4756,4757",
+  "why": "يركز على إنشاء الحسابات وتفعيلها وتغيير كلمات المرور والعضوية في المجموعات وقفل الحسابات.",
+  "scope": "Windows Logs → Security",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[(EventID=4720 or EventID=4722 or EventID=4724 or EventID=4725 or EventID=4726 or EventID=4728 or EventID=4729 or EventID=4732 or EventID=4733 or EventID=4740 or EventID=4756 or EventID=4757)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Security'\n  Id = 4720,4722,4724,4725,4726,4728,4729,4732,4733,4740,4756,4757\n  StartTime = (Get-Date).AddDays(-7)\n} | Select-Object TimeCreated, Id, Message | Format-List",
+  "caution": "افحص Subject Account وTarget Account واسم المجموعة؛ بعض الأحداث تحدث طبيعيًا عبر IAM أو عمليات Join/Leave معتمدة."
+ },
+ {
+  "id": "process",
+  "title": "Process Creation · تشغيل البرامج",
+  "tag": "أساسي جدًا · Execution",
+  "channel": "Security",
+  "ids": "4688",
+  "why": "View بسيطة لمتابعة إنشاء العمليات. استخدمها بعد تفعيل Audit Process Creation وInclude command line.",
+  "scope": "Windows Logs → Security",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[(EventID=4688)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Security'\n  Id = 4688\n  StartTime = (Get-Date).AddHours(-8)\n} | Select-Object TimeCreated, Message | Format-List",
+  "caution": "إذا كان CommandLine فارغًا فتحقق من إعداد Group Policy الخاص بـ Include command line in process creation events."
+ },
+ {
+  "id": "sysmon",
+  "title": "Sysmon · Process + Network + DNS",
+  "tag": "أساسي جدًا · Telemetry",
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "ids": "1,3,10,11,22",
+  "why": "يربط إنشاء العمليات بالاتصال الشبكي وDNS والوصول إلى العمليات وإنشاء الملفات.",
+  "scope": "Applications and Services Logs → Microsoft → Windows → Sysmon → Operational",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Microsoft-Windows-Sysmon/Operational\">\n    <Select>*[System[(EventID=1 or EventID=3 or EventID=10 or EventID=11 or EventID=22)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Microsoft-Windows-Sysmon/Operational'\n  Id = 1,3,10,11,22\n  StartTime = (Get-Date).AddHours(-24)\n} | Select-Object TimeCreated, Id, Message | Format-List",
+  "caution": "Sysmon Event ID 3 و7 وغيرها تعتمد على Configuration. لا تفترض أن غياب الحدث يعني عدم حدوث النشاط."
+ },
+ {
+  "id": "powershell",
+  "title": "PowerShell · Script Block & Module Logging",
+  "tag": "أساسي جدًا · Script Analysis",
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "ids": "4103,4104",
+  "why": "يراجع محتوى Script Blocks وتفاصيل تنفيذ Modules. مناسب للتحقيق بعد تنبيه PowerShell أو تشغيل أوامر إدارية.",
+  "scope": "Applications and Services Logs → Microsoft → Windows → PowerShell → Operational",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Microsoft-Windows-PowerShell/Operational\">\n    <Select>*[System[(EventID=4103 or EventID=4104)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Microsoft-Windows-PowerShell/Operational'\n  Id = 4103,4104\n  StartTime = (Get-Date).AddHours(-24)\n} | Select-Object TimeCreated, Id, Message | Format-List",
+  "caution": "يلزم تفعيل Module Logging وScript Block Logging من Group Policy. قد تقسم سجلات 4104 الطويلة إلى عدة أجزاء؛ افحص ScriptBlockId وMessageNumber."
+ },
+ {
+  "id": "persistence",
+  "title": "Persistence · Services & Scheduled Tasks",
+  "tag": "تحقيق متقدم",
+  "channel": "Multi-channel",
+  "ids": "4697,4698,4699,4700,4701,4702,7045",
+  "why": "يجمع تسجيل تدقيق تثبيت الخدمات والمهام المجدولة مع حدث Service Control Manager في قناة System.",
+  "scope": "Security + System",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Security\">\n    <Select>*[System[(EventID=4697 or EventID=4698 or EventID=4699 or EventID=4700 or EventID=4701 or EventID=4702)]]</Select>\n  </Query>\n  <Query Id=\"1\" Path=\"System\">\n    <Select>*[System[EventID=7045]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "$ids = 4697,4698,4699,4700,4701,4702\n$security = Get-WinEvent -FilterHashtable @{LogName='Security'; Id=$ids; StartTime=(Get-Date).AddDays(-2)}\n$system = Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045; StartTime=(Get-Date).AddDays(-2)}\n$security + $system | Sort-Object TimeCreated |\n  Select-Object TimeCreated, Id, LogName, Message | Format-List",
+  "caution": "4697 يتطلب Audit Security System Extension/مراجعة سياسة التدقيق المناسبة؛ 7045 في System. وجود خدمة/مهمة جديدة ليس خبيثًا تلقائيًا."
+ },
+ {
+  "id": "defender",
+  "title": "Microsoft Defender · Detection & Tampering",
+  "tag": "EDR / Endpoint",
+  "channel": "Microsoft-Windows-Windows Defender/Operational",
+  "ids": "1116,1117,1118,5001,5004,5007,5013",
+  "why": "يراقب اكتشاف التهديدات والإجراءات وعمليات تغيير إعدادات Defender والحماية الفورية.",
+  "scope": "Applications and Services Logs → Microsoft → Windows → Windows Defender → Operational",
+  "xml": "<QueryList>\n  <Query Id=\"0\" Path=\"Microsoft-Windows-Windows Defender/Operational\">\n    <Select>*[System[(EventID=1116 or EventID=1117 or EventID=1118 or EventID=5001 or EventID=5004 or EventID=5007 or EventID=5013)]]</Select>\n  </Query>\n</QueryList>",
+  "ps": "Get-WinEvent -FilterHashtable @{\n  LogName = 'Microsoft-Windows-Windows Defender/Operational'\n  Id = 1116,1117,1118,5001,5004,5007,5013\n  StartTime = (Get-Date).AddDays(-7)\n} | Select-Object TimeCreated, Id, Message | Format-List",
+  "caution": "اربط 1116 مع 1117/1118 لمعرفة هل اتخذ الإجراء وهل نجح. وافحص تفاصيل 5007 لمعرفة القيمة التي تغيرت."
+ }
+]</script>
+<script src="js/bridge.js"></script>
+<script src="js/data.js"></script>
+<script src="js/learning.js"></script>
+<script src="js/roadmap.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
